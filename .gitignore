@@ -1,0 +1,12 @@
+*.sqlite3*
+*.db*
+.env*
+__pycache__/
+.venv/
+.DS_Store
+.runtime/
+
+*.seed
+.vercel/
+.DS_Store
+*.log

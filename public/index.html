@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loopact · Trade skills with other builders</title>
+  <meta name="description" content="Trade a landing page for a launch video, even if the editor needs a logo. Find direct and three-person skill exchanges with Loopact.">
+  <link rel="icon" href="/logo.svg">
+  <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<header><nav>
+  <a href="/" class="brand"><img src="/logo.svg" alt="" width="39" height="39">Loopact</a>
+  <span class="version">Local beta</span>
+  <a class="jump" href="#how">How it works</a>
+  <a class="jump" href="#questions">FAQ</a>
+  <a href="/workspace.html#signin" class="signin">Sign in</a>
+  <a href="/workspace.html#signup" class="button compact">Get started</a>
+</nav></header>
+<main>
+  <section class="hero">
+    <div class="copy">
+      <h1>Trade skills.<br>Ship together.</h1>
+      <p>You build websites. You need a launch video. The editor needs a logo. Loopact finds a designer who needs a website, so everyone gets the work they need.</p>
+      <div class="actions">
+        <a href="/workspace.html#signup" class="button primary">Create account<img width="19" alt="" src="/icons/arrow-right.svg"></a>
+        <a href="/workspace.html" class="button"><img width="19" alt="" src="/icons/orbit.svg">Try the demo</a>
+      </div>
+      <div class="note">Explore the demo without an account.</div>
+    </div>
+    <figure>
+      <div id="network"></div>
+      <figcaption aria-live="polite" id="story">Select anyone to see their side of the trade.</figcaption>
+    </figure>
+  </section>
+  <section id="how" class="block">
+    <div><h2>How a loop works</h2><p>Swap directly with one person or bring a third person into the trade.</p></div>
+    <ol>
+      <li><h3>Offer a specific piece of work</h3><p>Choose what you can make, what you want in return and how much time you have. Loopact checks for compatible offers.</p></li>
+      <li><h3>Agree on the scope</h3><p>Review the proposal together. A counteroffer changes the terms for the whole loop, so everyone needs to approve the new version.</p></li>
+      <li><h3>Deliver in your private exchange</h3><p>Share your work with the intended recipient. Review what you receive and confirm when it matches the agreement.</p></li>
+    </ol>
+  </section>
+  <section id="questions" class="block">
+    <h2>Before you trade</h2>
+    <div>
+      <details><summary>What does local beta mean?</summary><p>Accounts and exchanges live on this server. To trade with someone, you both need access to the same instance. The demo uses sample participants and lets you play every role.</p></details>
+      <details><summary>What can the Fetch.ai agents do?</summary><p>The optional local Fetch.ai integration can ask an editor agent for a video length quote. Ask for 60 seconds and the editor may counter with 45. A quote never commits you to a trade.</p></details>
+      <details><summary>Does anyone pay cash?</summary><p>Each person contributes the work they agree to deliver. Loopact handles no payments. If the effort feels uneven, propose a smaller task before accepting.</p></details>
+      <details><summary>What if I can’t find a match?</summary><p>A trade needs a complete loop. Invite someone with the missing skill to the same instance, or change your offer and try again.</p></details>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="/"><img width="30" height="30" alt="" src="/logo.svg">Loopact</a><a href="/workspace.html">Open demo ↗</a></footer>
+<script type="module">
+  import {network} from './network.js'
+  const people = [
+    {id:'ankit',name:'Ankit',offer:'Landing page',isMe:false},
+    {id:'sara',name:'Sara',offer:'Logo design'},
+    {id:'alex',name:'Alex',offer:'Launch video'}
+  ]
+  const stories = {
+    ankit:'Ankit builds Sara’s landing page and gets a video from Alex.',
+    sara:'Sara designs Alex’s logo and gets a landing page from Ankit.',
+    alex:'Alex edits Ankit’s video and gets a logo from Sara.'
+  }
+  document.querySelector('#network').append(network(people,30,p=>{
+    document.querySelector('#story').textContent = stories[p.id]
+  }))
+</script>
+</body></html>

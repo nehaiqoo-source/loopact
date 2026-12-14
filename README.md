@@ -1,0 +1,56 @@
+# Loopact
+
+A developer needs a launch video. The editor needs a logo. A designer offers that logo in exchange for a landing page. Loopact finds this three-person exchange, negotiates a workable video length and asks everyone to approve the same proposal.
+
+[Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
+
+![Loopact exchange workspace](docs/workspace.png)
+
+## Fetch.ai integration
+
+Ask “Can the editor do 60 seconds?” The chat agent acknowledges the request, asks an editor uAgent for a quote and compares the response against the requester's minimum. Try a counteroffer, then withdraw Alex. The replacement has to satisfy both sides of the exchange. Everyone reviews the new terms.
+
+- **Public sandbox** uses sample profiles and Fetch.ai uAgents. The tab stores demo actions and the server replays them. Deploy the deployment directory as a standalone Vercel project. No credentials or private database are needed.
+- **Local workspace** supports separate accounts, real user listings, direct and circular trades, corrections and recipient-only file handoffs. Optional [Ollama planning](agents/LOCAL_AI.md) interprets informal requests and suggests scope. Hard limits remain explicit.
+- **Agentverse mailbox** runs a separate sample agent. On macOS run Agentverse.command, keep it open, and connect your agent through the inspector URL in the terminal. The first run creates an identity in .runtime. Keep it private. [Agent setup](agents/README.md)
+
+## Local workspace
+
+## Start
+
+Double-click Start.command on macOS or run `python3 -B server.py` with Python 3.9 or newer. Open [Loopact](http://127.0.0.1:8743). Keep the terminal running. Install uv for agent quotes. The first quote may download Python 3.12 and Fetch.ai packages.
+
+## Two-minute demo
+
+1. Click **Try the demo**. The three arrows represent work going from provider to recipient.
+2. Under **Ask agent**, ask “Can the editor do 60 seconds?” The sample editor can offer 45. Review the quote and send the counteroffer.
+3. Approve for Ankit, then withdraw Alex. Riya joins the new proposal. All participants need to approve again.
+4. Use the sample controls to mark submissions and accept work. Activity shows the sequence. Reset demo restores the sample.
+5. Ask “I offer a landing page and need a 60 second video”. The reply includes a portable draft code. Create an account and use **Import agent draft** to review it before searching. Codes carry only offer, need, hours and target duration. A draft never logs anyone in or authorizes an exchange.
+
+## Try an exchange with files
+
+Use three distinct browser profiles on the same machine. Tabs sharing a login cookie represent the same person. Each profile needs its own username and a unique password. The app supports one current listing per account.
+
+| Participant | Offers | Requests |
+|---|---|---|
+| Developer | Landing page | Launch video |
+| Designer | Logo design | Landing page |
+| Editor | Launch video | Logo design |
+
+Set compatible deadlines and duration ranges. Each person clicks **Find my exchange**. Matching runs as listings arrive. Workspaces refresh every three seconds. Direct swaps take priority. A fourth compatible listing can replace a departing editor before approval.
+
+Review the proposal in each account. A duration change clears approvals. After everyone agrees, each person uploads a preview and reviews their incoming work. One correction is allowed. Upload final files after all previews are approved. Only the recipient can download a final file, and only after all participants submit. Save a copy before starting another request.
+
+## Boundaries
+
+- This local pilot uses Python's HTTP server on loopback, SQLite and username/password accounts. Keep it off the public internet. It has no password recovery, hosted access, automatic deletion, malware scanner or file encryption at rest. Use non-sensitive test files up to 10 MB. Uploaded content is untrusted.
+- Data persists in demo.sqlite3. Exclude it from source control. The person running this machine can read it. A paused exchange requires manual intervention. There is no dispute console.
+- Time budgets are recorded for users. Personal matching checks service compatibility, date and duration bounds. Agree on detailed specifications with collaborators separately.
+- Fetch.ai agents exchange structured messages locally and use explicit rules for supported services and duration quotes. The sample roster is separate from account matches. Publication is opt-in. See [agent setup](agents/README.md).
+
+## Checks
+
+Run `python3 -B -m unittest test_server test_exchange` in this directory. Inside agents, run `python3 -B test_gateway.py` and `uv run --python 3.12 --with-requirements requirements.txt python -B test_loopact.py`.
+
+Geist and Lucide licenses are in public. Demo portraits come from Pravatar.

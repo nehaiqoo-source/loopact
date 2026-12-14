@@ -1,0 +1,7 @@
+{
+  "framework": null, "outputDirectory": "public",
+  "functions": {
+    "api/action.py": {"includeFiles": "*.py"},
+    "api/negotiate.py": {"includeFiles": "*.py", "maxDuration": 30}
+  }
+}
