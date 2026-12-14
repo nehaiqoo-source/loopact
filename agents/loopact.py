@@ -80,7 +80,7 @@ def chat_protocol(bridge, editor, source):
             prompt = raw
             if not state.get("public_sample") and len(raw) <= 500:
                 try:
-                    terms = await asyncio.wait_for(asyncio.to_thread(infer, raw), 5.5)
+                    terms = await asyncio.wait_for(asyncio.to_thread(infer, raw), 14.5)
                 except asyncio.TimeoutError:
                     pass
                 prompt = normalize(raw, terms, not state.get("private") and not parse_terms(raw))
@@ -234,7 +234,7 @@ async def demo(text, limit, source=read_state):
     receive(client, protocol)
     await client._build_context().send(bridge.address, request)
     await asyncio.wait_for(ack.wait(), 5)
-    return await asyncio.wait_for(done, 14)
+    return await asyncio.wait_for(done, 21)
 
 
 def publish(limit):

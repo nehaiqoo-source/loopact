@@ -34,10 +34,10 @@ def infer(text):
     if os.getenv("LOOPACT_AI", "1").lower() in {"0", "off", "false"}:
         return {}
     # A literal loopback address, no HTTP proxy or redirects, no participant metadata.
-    conn = HTTPConnection("127.0.0.1", 11434, timeout=5)
+    conn = HTTPConnection("127.0.0.1", 11434, timeout=14)
     try:
         body = json.dumps({
-            "model": MODEL, "stream": False, "system": PROMPT, "prompt": json.dumps(text),
+            "model": MODEL, "keep_alive": "15m", "stream": False, "system": PROMPT, "prompt": json.dumps(text),
             "format": {"type": "object", "properties": SCHEMA, "required": list(SCHEMA),
                        "additionalProperties": False},
             "options": {"temperature": 0, "num_predict": 115, "num_ctx": 2048},
