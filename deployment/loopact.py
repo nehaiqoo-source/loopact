@@ -75,7 +75,7 @@ def parse_terms(text):
     def label(match):
         val = match[0].lower()
         return "Logo design" if "logo" in val else "Launch video" if "video" in val else "Landing page"
-    parts = [label(m) for m in service.finditer(text)]
+    parts = list(dict.fromkeys(label(m) for m in service.finditer(text)))
     if len(parts) != 2 or parts[0] == parts[1]:
         return None
     if re.search(r"\b(?:want|need|looking for|seeking|receive)\b", text[:service.search(text).start()], re.I):
