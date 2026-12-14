@@ -80,3 +80,10 @@ footer .brand{font-size:20px}
   .hero{padding-bottom:30px}
   #network{width:108%;margin-left:-4%}
 }
+
+@media(max-width:980px){.jump{display:none}}
+@media(max-width:660px){
+ nav{height:auto;padding:16px 0;display:grid;gap:12px;grid-template-columns:1fr auto}
+ .version{display:none}
+ .wallet{grid-column:1/-1;grid-row:2}
+}

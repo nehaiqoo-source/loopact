@@ -16,6 +16,16 @@ Ask “Can the editor do 60 seconds?” The chat agent acknowledges the request,
 - **Local workspace** supports separate accounts, real user listings, direct and circular trades, corrections and recipient-only file handoffs. Optional [Ollama planning](agents/LOCAL_AI.md) interprets informal requests and suggests scope. Hard limits remain explicit.
 - **Agentverse mailbox** runs a separate sample agent. On macOS run Agentverse.command, keep it open, and connect your agent through the inspector URL in the terminal. The first run creates an identity in .runtime. Keep it private. [Agent setup](agents/README.md)
 
+## Wallet workspace
+
+[Sign in with ASI Wallet](https://loopact-skill-exchange.vercel.app/workspace.html#signin) in a browser with the ASI Wallet extension. An ADR-36 message proves control of a Fetch address. Check the origin, wallet address and five-minute expiry in the wallet prompt. Never share a recovery phrase. The login does not send a transaction. Returning with the same address opens the same pseudonymous profile.
+
+In the wallet workspace, create a request or import the LP1 code from chat. Real listings only match other signed-in participants. Participants review previews before submitting final files. Downloads are restricted to the recipient and unlock once all final files have been submitted. Uploads are limited to 3 MB each.
+
+The hosted pilot uses private Vercel Blob storage. A small SQLite snapshot holds wallet fingerprints, sessions, challenge records, listings and room metadata. Conditional writes guard against concurrent updates. File objects are stored separately. Use non-sensitive test files only. Operators have storage access and the pilot does not automate deletion or scan uploads.
+
+To deploy your own instance, connect a dedicated private Blob store to the Vercel project, update ORIGIN in deployment/cloud.py to your HTTPS site, and deploy the deployment folder. Keep all storage credentials out of Git. Run wallet checks with `uv run --python 3.12 --with cryptography --with bech32 python -B tests/test_wallet.py`.
+
 ## Local workspace
 
 ## Start
