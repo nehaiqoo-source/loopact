@@ -23,9 +23,9 @@ A private exchange uses its supplied limits and never creates sample participant
 
 Python 3.12, uagents 0.26.1 and uagents-core 0.4.12. Local tests cover a counteroffer, an incompatible minimum, an exact quote, an empty search, sample matching and the private mode boundary. With the local demo server at revision 1, asking for 60 seconds with a 45-second limit returned a 45-second counteroffer. The proposal stayed at 30 seconds.
 
-## Optional public demo
+## Hosted chat and optional mailbox
 
-[Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1q29j75tshl3y7z2tunyqgk9v4drk3e9vx2d38jmp7q3e6thtfurwxpcy5e8). On 14 December 2026 the mailbox returned a three-person exchange and a 45-second counteroffer through ASI:One. Public mode uses only two fixed in-memory listings. It has no account linking or dashboard access. It cannot approve or edit exchanges. Each message needs the full offer and request.
+[Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca). On 14 December 2026 the hosted agent returned a three-person exchange and a 45-second counteroffer through ASI:One. Public mode uses only two fixed in-memory listings. It has no account linking or dashboard access. It cannot approve or edit exchanges. Each message needs the full offer and request.
 
 To opt in, use a dedicated Agentverse account and supply a new private agent seed through the LOOPACT_AGENT_SEED environment variable. Keep it outside the repository. The following command enables mailbox registration and publishes the protocol manifest. Keep the agent running, then verify the agent profile in Agentverse and open its ASI:One chat. Send “I offer a landing page and need a 60-second launch video” to preview a three-person exchange and a 45-second counteroffer. Try “I offer a website for a logo” to see a direct swap.
 

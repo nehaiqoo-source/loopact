@@ -2,13 +2,13 @@
 
 A developer needs a launch video. The editor needs a logo. A designer offers that logo in exchange for a landing page. Loopact finds this three-person exchange, negotiates a workable video length and asks everyone to approve the same proposal.
 
-[Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1q29j75tshl3y7z2tunyqgk9v4drk3e9vx2d38jmp7q3e6thtfurwxpcy5e8) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
+[Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
 
 ![Loopact exchange workspace](docs/workspace.png)
 
 ## Fetch.ai integration
 
-In ASI:One, send “I offer a landing page and need a 60-second launch video.” The mailbox agent runs on the host Mac and needs an active connection. The Vercel demo runs independently.
+In ASI:One, send “I offer a landing page and need a 60-second launch video.” The public @loopact agent runs on Agentverse and uses the deployed Vercel quote API. No local server is required for this chat. The optional mailbox version has a separate address.
 
 Ask “Can the editor do 60 seconds?” The chat agent acknowledges the request, asks an editor uAgent for a quote and compares the response against the requester's minimum. Try a counteroffer, then withdraw Alex. The replacement has to satisfy both sides of the exchange. Everyone reviews the new terms.
 

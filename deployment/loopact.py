@@ -62,6 +62,10 @@ def chat_protocol(bridge, editor, source):
         try:
             state = await asyncio.to_thread(source)
             answer = await summarize(state, msg.text(), bridge, editor(), None)
+            if state.get("public_sample"):
+                code = draft(msg.text())
+                if code:
+                    answer += f"\nLocal workspace draft: {code}. Review before matching."
         except (OSError, KeyError, ValueError, TypeError, TimeoutError):
             answer = "I couldn't read the Loopact sandbox. Check that the server is running."
         await ctx.send(sender, ChatMessage(content=[TextContent(answer), EndSessionContent()]))
@@ -82,6 +86,19 @@ def parse_terms(text):
         parts.reverse()
     hours = re.search(r"\b(\d+)\s*(?:hours?|hrs?|h)\b", text, re.I)
     return parts, int(hours[1]) if hours else 5
+
+
+def draft(text):
+    parsed = parse_terms(text)
+    if not parsed:
+        return ""
+    parts, hours = parsed
+    duration = re.search(r"\b(\d+)\s*[- ]?s(?:ec(?:ond)?s?)?\b", text, re.I)
+    seconds = int(duration[1]) if duration else 60
+    if not 1 <= hours <= 168 or not 1 <= seconds <= 60:
+        return ""
+    keys = {"Landing page":"P","Launch video":"V","Logo design":"L"}
+    return f"LP1-{keys[parts[0]]}{keys[parts[1]]}-{hours}-{seconds}"
 
 
 def preview(text):

@@ -12,6 +12,8 @@ class handler(Sandbox):
         text = data.get('text')
         if not isinstance(text, str) or not text.strip() or len(text) > 500:
             raise ValueError('Send a question between 1 and 500 characters.')
+        if 'history' not in data:
+            state = {'public_sample': True, 'status':'searching','people':[]}
         runner = Path(__file__).resolve().parents[1] / 'loopact.py'
         try:
             with tempfile.TemporaryDirectory() as folder:
