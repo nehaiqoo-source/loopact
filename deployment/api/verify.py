@@ -1,5 +1,4 @@
 """Compare MP4 metadata and persist only the report on a private Archil disk."""
-import asyncio
 import hashlib
 import json
 import os
@@ -27,18 +26,18 @@ def inspect_bytes(body, expected):
     return report
 
 
-async def on_disk(identifier, report=None):
+def on_disk(identifier, report=None):
     from archil import Archil
     if not re.fullmatch(r'[a-f0-9]{32}',identifier):
         raise ValueError("Invalid report ID.")
     client = Archil(region=os.environ.get('ARCHIL_REGION','aws-us-east-1'),timeout=10)
     try:
-        disk = await client.disks.get(os.environ['ARCHIL_DISK_ID'])
+        disk = client.disks.get(os.environ['ARCHIL_DISK_ID'])
         key = 'reports/'+identifier+'.json'
         if report is not None:
             data = dict(report, report_id=identifier, engine='Archil Disk')
-            await disk.put_object(key,json.dumps(data).encode(),content_type='application/json')
-        saved = json.loads(await disk.get_object(key))
+            disk.put_object(key,json.dumps(data).encode(),content_type='application/json')
+        saved = json.loads(disk.get_object(key))
         if saved.get('report_id') != identifier or (report is not None and saved != data):
             raise RuntimeError("Report readback mismatch")
         return saved
@@ -74,7 +73,7 @@ class handler(BaseHTTPRequestHandler):
         except ValueError as exc:
             return self.send_json(400,{'error':str(exc)[:100]})
         try:
-            result=asyncio.run(on_disk(identifier,report))
+            result=on_disk(identifier,report)
         except Exception as exc:
             print('Archil report storage:',type(exc).__name__)
             if report is None:
