@@ -3,4 +3,3 @@ uagents-core==0.4.12
 
 cryptography>=45,<48
 bech32==1.2.0
-archil==0.27.0

@@ -8,10 +8,13 @@
     "api/negotiate.py": {
       "includeFiles": "*.py",
       "maxDuration": 30
-    },
-    "api/verify.py": {
-      "includeFiles": "video_check.py",
-      "maxDuration": 45
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/verify.html",
+      "destination": "https://loopact-delivery.vercel.app/",
+      "permanent": false
+    }
+  ]
 }
