@@ -55,6 +55,7 @@ function login(){
    status.textContent='Verifying your signature…'
    const result=await api('auth',{action:'verify',address,signature})
    if(result.ok!==true)throw Error('Sign-in failed.')
+   if(location.hash==='#manager'){location.href='/deals.html';return}
    location.hash='home'
   }catch(e){
    status.className='error'
@@ -128,7 +129,7 @@ function handoff(me,prev){
 function render(){
  const ps=s.people,me=ps[0],prev=ps.at(-1),pro=s.status==='proposed',open=['idle','searching','completed'].includes(s.status)
  const label=v=>v==='Launch video'?Number(s.seconds)+'s launch video':esc(v)
- $('#tabs').innerHTML=action('coach','My agent')+action('refresh','Refresh')+action('logout','Sign out')
+ $('#tabs').innerHTML='<a href="/deals.html" class="mint">Projects</a>'+action('coach','My agent')+action('refresh','Refresh')+action('logout','Sign out')
  const next=open?action('new',s.status==='searching'?'Edit request':'New request','primary'):!s.paused?action('withdraw','Withdraw'):''
  const terms=`<div class="box"><small class="purple">You give</small><b>${label(me.offer)}</b>To ${esc(ps[1]?.name)} ${s.effort?s.effort[0]+'h':''}<p>${esc(ps[1]?.brief)}</p></div><div class="box"><small class="mint">You receive</small><b>${label(me.need)}</b>From ${esc(prev.name)} ${s.effort?s.effort.at(-1)+'h':''}<p>${esc(me.brief)}</p></div><p>Due ${esc(s.deadline)} UTC · One revision</p>`
  const controls=pro?`<h2>Review proposal</h2>${s.effort?action('adjust','Counter hours'):''}<small>Expires ${new Date(s.expires*1000).toLocaleString()}</small>${ps.map(p=>`<div class="line">${esc(p.name)}<span class="mint">${s.approved.includes(p.id)?'Approved':'Pending'}</span></div>`).join('')}${s.approved.includes(me.id)?'':action('approve','Approve my part','primary')}${ps.some(p=>p.offer==='Launch video')?action('counter','Counteroffer'):''}`:''

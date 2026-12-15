@@ -20,6 +20,10 @@
     "api/preview.py": {
       "includeFiles": "*.py",
       "maxDuration": 45
+    },
+    "api/deals.py": {
+      "includeFiles": "*.py",
+      "maxDuration": 45
     }
   },
   "redirects": [

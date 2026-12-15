@@ -23,6 +23,9 @@ def perform(db,op,cookie,d,raw):
     if op=='auth':
         return wallet_auth.authenticate(db,d,ORIGIN,cookie)
     viewer=wallet_auth.user(db,cookie)
+    if op=='deals':
+        import manager
+        return manager.perform(db,viewer,d,raw,transfer),None
     uid=viewer[0]
     s=exchange.execute(db,*viewer)
     if op=='trade':
@@ -93,15 +96,19 @@ class Workspace(BaseHTTPRequestHandler):
             cookie=jar[COOKIE].value if COOKIE in jar else ''
             raw=None
             if self.command=='POST':
-                require(op in ('auth','trade','upload') and self.headers.get('Origin')==ORIGIN,'Use the Loopact website.')
+                require(op in ('auth','trade','upload','deals') and self.headers.get('Origin')==ORIGIN,'Use the Loopact website.')
+                binary=op=='upload' or (op=='deals' and query.get('action')=='deliver')
                 length=int(self.headers.get('Content-Length',0))
-                require(0<length<=(3*1024**2 if op=='upload' else 16384),'Invalid size. File limit is 3 MB.')
+                require(0<length<=(3*1024**2 if binary else 16384),'Invalid size. File limit is 3 MB.')
                 raw=self.rfile.read(length)
-                if op!='upload':
+                if not binary:
                     require(self.headers.get_content_type()=='application/json','Expected JSON.')
                     query=json.loads(raw)
                     require(isinstance(query,dict),'Invalid request.')
-            else:require(op in ('me','download'),'POST required.')
+                    if op=='deals':require(query.get('action')!='deliver','Upload a file.')
+            else:
+                require(op in ('me','download','deals'),'POST required.')
+                if op=='deals':require(query.get('action','view') in ('view','download'),'POST required.')
             result,cookie=execute(op,cookie,query,raw)
             self.respond(200,result,cookie)
         except PermissionError:self.respond(401,{'error':'Sign in again to continue.'})

@@ -4,6 +4,29 @@ You take product photos and need SEO help. The person who can help wants a Pytho
 
 [Try a five-person trade](https://loopact-skill-exchange.vercel.app/studio.html) · [Open your wallet workspace](https://loopact-skill-exchange.vercel.app/workspace.html#signin) · [Watch the narrated demo](https://loopact-skill-exchange.vercel.app/agents.mp4)
 
+## Hire for a project
+
+[Open the deal manager](https://loopact-skill-exchange.vercel.app/deals.html). Try “I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.”
+
+The planner suggests three editable tasks totaling 16 hours. At the example rate of ₹500 per hour, that comes to ₹8,000. Try **Spend less cash** and **Trade fewer hours** to compare combinations of fictional quotes. The sample prices are assumptions. No provider gets a message.
+
+### Try a real quote with two wallets
+
+1. As a provider, sign in and choose **Offer a service**. List Digital marketing for ₹3,500 with a three-day turnaround. Accept up to five hours of Python development at ₹500 per hour.
+2. With a different wallet, save the startup plan. The marketing task should show a quote of ₹1,000 plus five hours. Review the scope and explicitly send the proposal.
+3. In the provider inbox, counter with ₹1,500 plus four hours. Approve from the project wallet. This leaves ₹3,500 and 16 trade hours for the other tasks.
+4. Upload both deliveries. Each recipient can download the file, request changes or accept the result. Cash settlement is outside Loopact. Acceptance does not confirm payment.
+
+The manager looks for services listed here when you open or refresh the project. Providers set a price, optional skill credit, turnaround and scope. Quotes must fit the remaining budget and deadline. The app ranks up to ten by estimated cost and turnaround. Sending a proposal runs a Fetch.ai message exchange between two temporary agents. They use numeric limits and never receive wallets or uploaded files. Editing an uncommitted project invalidates old quotes. Pending, active and completed tasks count against the budget; withdrawing a pending proposal releases it.
+
+### What the checks cover
+
+The brief parser uses a small task catalog and preset hours. Add missing skills manually. Planning estimates are editable. The manager does not search third-party freelance sites. The separate skill exchange still supports two to five participants.
+
+Deliveries are limited to 3 MB. Loopact records SHA-256 fingerprints and can check a required text phrase, ZIP entry, HTML file presence or image dimensions. Logo PNGs need transparency and at least 512 pixels on each side. PDF, MP3 and MP4 checks inspect file markers only. Review quality and content yourself. Files are not scanned for malware. The pilot has no automatic storage cleanup, escrow or dispute service. Use non-sensitive test material.
+
+Run the manager tests with `uv run --python 3.12 --with-requirements deployment/requirements.txt python -B tests/test_manager.py`.
+
 ## Try changing the deal
 
 The studio starts with five sample partners including you. Set your minimum to five hours. Kai can only offer three, so no deal goes through. Lower your minimum to two and run it again. You offer four hours of photography and get three hours of SEO. The other participants review their own commitments.

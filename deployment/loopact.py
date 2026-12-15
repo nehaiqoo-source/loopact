@@ -60,6 +60,7 @@ def chat_protocol(bridge, editor, source):
             await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
             return
         await ctx.send(sender, ChatAcknowledgement(acknowledged_msg_id=msg.msg_id))
+        state = {}
         try:
             state = await asyncio.to_thread(source)
             answer = await summarize(state, msg.text(), bridge, editor(), None)
@@ -77,6 +78,18 @@ def chat_protocol(bridge, editor, source):
                     answer += '\nReview your request before publishing: ' + draft_link(parsed)
         except (OSError, KeyError, ValueError, TypeError, TimeoutError):
             answer = "I couldn't read the Loopact sandbox. Check that the server is running."
+        if state.get('public_sample') and re.search(r'₹|\binr\b|\bbudget\b|\bproject plan\b',msg.text(),re.I):
+            from manager import draft as project_draft
+            from urllib.parse import quote
+            try:
+                plan=project_draft(msg.text())
+                if plan['tasks']:
+                    parts=', '.join(f"{t['skill']} ({t['effort']}h)" for t in plan['tasks'])
+                    answer=(f"Draft plan · {parts}. Available: ₹{plan['cash']:,} and {plan['hours']}h. "
+                            f"Due {plan['deadline']} UTC. Estimates only. No provider contacted.\n"
+                            "https://loopact-skill-exchange.vercel.app/deals.html#brief="+quote(msg.text(),safe=''))
+            except ValueError:
+                answer='Check the budget, hours and deadline at https://loopact-skill-exchange.vercel.app/deals.html'
         await ctx.send(sender, ChatMessage(content=[TextContent(answer), EndSessionContent()]))
 
     return protocol

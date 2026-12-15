@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loopact · Deal manager</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/deals.css"></head>
+<body><header><nav><a href="/"><strong><img src="/logo.svg" width="36" alt="">Loopact</strong></a><span class="spacer"></span><a href="/studio.html">Swap skills</a><a class="mint" id="wallet" href="/workspace.html#manager">Sign in with ASI Wallet ↗</a></nav></header>
+<main>
+<div class="headline"><div><div class="kicker">DEAL MANAGER</div><h1>What do you need to get done?</h1><p>Plan the work, compare offers and keep track of what you owe.</p></div><button id="sell">Offer a service ↗</button></div>
+<div class="switch"><button data-tab="plan" class="selected">Plan a project</button><button data-tab="jobs">My projects</button><button data-tab="offers">Provider inbox</button></div>
+<div id="plan">
+<section class="prompt"><label for="brief">Describe your project</label><textarea id="brief" maxlength="600">I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.</textarea><div class="line"><small>Use a short brief without private details.</small><button class="primary" id="split">Build my plan ↗</button></div></section>
+<div id="summary"></div><section id="sim"><div class="line"><div><h2>Compare sample offers</h2><p>Three fictional providers per task. No account required.</p></div><div class="actions"><button id="cash">Spend less cash</button><button id="time">Trade fewer hours</button></div></div><div id="basket" aria-live="polite"></div></section>
+<form id="project"><div class="grid">
+<div><div class="line"><h2>Work to hire for</h2><button type="button" id="add">＋ Add task</button></div>
+<p id="explain">Example plan. Edit the hours, scope and file type before saving.</p>
+<div id="tasks"></div></div>
+<aside><section class="budget"><h2>Your budget</h2>
+<label>Project name<input name="title" maxlength="80" required value="Startup launch"></label>
+<div class="pair"><label>Cash available (₹)<input name="cash" type="number" min="0" max="10000000" value="5000" required></label><label>Hours to trade<input name="hours" type="number" min="0" max="168" value="20" required></label></div>
+<label>Skill you can offer<input name="offer" maxlength="56" value="Python development"></label>
+<div class="pair"><label>Planning rate (₹/h)<input type="number" name="rate" value="500" min="1" max="100000" required></label><label>Deadline (UTC)<input name="deadline" type="date" required></label></div>
+<div id="estimate"></div>
+<p>Estimates use your rate. Each provider sets their own price and trade credit.</p>
+<button id="newplan" type="button" hidden>Save as a new project instead</button><button id="save" class="primary">Save and find providers</button><small>Only you can see the plan. Sending a proposal shares that task with the provider. Payments happen outside Loopact.</small></section></aside>
+</div></form></div>
+<div id="jobs" hidden></div><div id="offers" hidden></div>
+</main><dialog></dialog><div id="notice" role="status"></div><script type="module" src="/deals.js"></script></body></html>

@@ -8,6 +8,13 @@ from skills import parse, draft_link
 
 class handler(Sandbox):
     def result(self, state, data):
+        if 'simulate' in data:
+            from manager import simulate
+            if not isinstance(data['simulate'],dict):raise ValueError('Expected a project.')
+            return simulate(data['simulate'])
+        if 'projectBrief' in data:
+            from manager import draft
+            return draft(data['projectBrief'])
         if 'text' in data:
             text=data['text']
             if not isinstance(text,str) or len(text)>350:
