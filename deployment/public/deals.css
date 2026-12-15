@@ -33,3 +33,8 @@ dialog button.primary{margin-top:17px}dialog{max-height:92vh}
 #basket .rowtop{margin:10px 0}
 @media(max-width:680px){#summary{grid-template-columns:1fr 1fr}#summary b{font-size:18px}#sim button{width:100%}}
 [hidden]{display:none!important}
+
+#stale{color:#ffcf86;margin:10px 0 15px;line-height:1.6}
+#undoBrief{display:inline;padding:0;border:0;background:none;color:inherit;text-decoration:underline}
+.prompt textarea{field-sizing:content;max-height:280px}
+@media(max-width:520px){.prompt textarea{min-height:150px}#split{width:100%}}

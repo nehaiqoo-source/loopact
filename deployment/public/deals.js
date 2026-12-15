@@ -37,7 +37,16 @@ function collect(){
  })
  return d
 }
-let changes=0
+let changes=0, builtBrief=$('brief').value
+function briefState(){
+ const stale=$('brief').value!==builtBrief
+ $('stale').hidden=!stale
+ for(const k of ['save','cash','time'])$(k).disabled=stale
+ if(stale)$('basket').replaceChildren()
+}
+$('brief').oninput=()=>{changes++;briefState()}
+$('undoBrief').onclick=()=>{changes++;$('brief').value=builtBrief;briefState()}
+
 function estimate(){
  changes++
  $('basket').replaceChildren()
@@ -70,6 +79,7 @@ function add(t={}){
  $('tasks').append(el);estimate()
 }
 function populate(d){
+ builtBrief=$('brief').value;briefState()
  for(const k of ['cash','hours','rate','offer','title','deadline'])if(d[k]!=null)form.elements[k].value=d[k]
  $('tasks').replaceChildren()
  d.tasks.forEach(add)
@@ -90,14 +100,19 @@ $('add').onclick=()=>add()
 form.oninput=estimate
 form.elements.deadline.min=today(0)
 $('split').onclick=async()=>{
+ const key=++changes,text=$('brief').value
+ $('split').disabled=true
+ $('split').textContent='Building…'
  try{
-  const d=await request({projectBrief:$('brief').value},null,'preview')
+  const d=await request({projectBrief:text},null,'preview')
+  if(key!==changes||text!==$('brief').value)return notice('Your inputs changed. Rebuild when ready.')
   populate(d)
   $('explain').textContent=d.tasks.length?'Review the suggested tasks and your offer. Edit anything the planner missed.':'No familiar skill found. Type your own task below.'
  }catch(e){notice(e.message)}
+ finally{$('split').disabled=false;$('split').textContent='Build my plan ↗'}
 }
 function sign(){
- sessionStorage.setItem('dealDraft',JSON.stringify({plan:collect(),text:$('brief').value,tab}))
+ try{sessionStorage.setItem('dealDraft',JSON.stringify({plan:collect(),text:$('brief').value,builtBrief,tab}))}catch{return notice('Enable tab storage to keep this draft while you sign in.')}
  location.href='/workspace.html#manager'
 }
 $('wallet').onclick=e=>{if(!state){e.preventDefault();sign()}}
@@ -137,6 +152,7 @@ async function commit(data,key,file){
 form.onsubmit=e=>{
  e.preventDefault()
  const d=collect()
+ if($('brief').value!==builtBrief)return notice('Rebuild or restore your brief first.')
  if(!d.tasks.length)return notice('Add at least one task.')
  commit(editing?{action:'edit',...editing,...d}:{action:'create',...d},'jobs')
 }
@@ -266,17 +282,18 @@ setInterval(async()=>{
 },90000)
 async function refresh(){
  if(busy||modal.open)return
- try{state=await request();if(firstLoad&&!draft&&!fromChat&&changes===4)applyPrefs();firstLoad=false;dashboard()}catch(e){notice(e.message)}
+ try{state=await request();if(firstLoad&&!draft&&!fromChat&&changes===4&&!editing)applyPrefs();firstLoad=false;dashboard()}catch(e){notice(e.message)}
 }
 $('newplan').onclick=()=>{editing=null;$('newplan').hidden=true;$('save').textContent='Save and find providers';notice('This will save a new project.')}
-const draft=JSON.parse(sessionStorage.getItem('dealDraft')||'null')
+let draft=null
+try{draft=JSON.parse(sessionStorage.getItem('dealDraft')||'null')}catch{}
 const fromChat=location.hash.startsWith('#brief=')
 if(fromChat){
  $('brief').value=new URLSearchParams(location.hash.slice(1)).get('brief').slice(0,600)
  history.replaceState(null,'','/deals.html')
- $('split').click()
+ populate({deadline:today(14),cash:0,hours:0,offer:'',tasks:[]});builtBrief='';briefState();$('split').click()
 }
-else if(draft){populate(draft.plan);$('brief').value=draft.text;show(draft.tab)}
+else if(draft){$('brief').value=draft.text;populate(draft.plan);builtBrief=draft.builtBrief??draft.text;briefState();show(draft.tab)}
 else populate({deadline:today(15),tasks:[{skill:'Landing page',effort:8,fmt:'zip',brief:'Responsive landing page with a working contact link'},{skill:'Logo design',effort:3,fmt:'png',brief:'Transparent logo, minimum 512 by 512 pixels'},{skill:'Digital marketing',effort:5,fmt:'txt',brief:'Launch plan with channels, audience and schedule'}]})
 dashboard()
 refresh()

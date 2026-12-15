@@ -87,3 +87,6 @@ footer .brand{font-size:20px}
  .version{display:none}
  .wallet{grid-column:1/-1;grid-row:2}
 }
+
+.note a{display:inline-flex;align-items:center;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.note a{display:block;margin-top:5px}.actions .button{padding:0 12px;gap:5px;font-size:14px}}

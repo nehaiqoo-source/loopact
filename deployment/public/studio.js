@@ -45,7 +45,9 @@ async function api(body){
 $('prompt').onsubmit=async e=>{
  e.preventDefault()
  try{
-  const data=await api({text:$('prompt').querySelector('input').value})
+  const entry=$('prompt').querySelector('input'), text=entry.value, key=generation
+  const data=await api({text})
+  if(key!==generation||text!==entry.value)return
   $('give').value=data.offer;$('get').value=data.need;$('cap').value=data.hours
   partners()
  }catch{$('prompt').querySelector('input').setCustomValidity('Try “Photography → SEO” or “I offer photography and need SEO”.');$('prompt').reportValidity()}
