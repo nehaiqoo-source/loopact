@@ -5,6 +5,8 @@ from http.server import BaseHTTPRequestHandler
 from http.cookies import SimpleCookie
 from urllib.parse import urlsplit, parse_qs,quote
 import exchange, wallet_auth
+import os
+os.environ['LOOPACT_DELEGATES']='1'
 from vault import transfer,Conflict
 
 ORIGIN='https://loopact-skill-exchange.vercel.app'
@@ -15,13 +17,16 @@ def require(ok,msg):
     if not ok:raise ValueError(msg)
 
 def perform(db,op,cookie,d,raw):
+    if op=='sweep':
+        exchange.sweep(db)
+        return {},None
     if op=='auth':
         return wallet_auth.authenticate(db,d,ORIGIN,cookie)
     viewer=wallet_auth.user(db,cookie)
     uid=viewer[0]
     s=exchange.execute(db,*viewer)
     if op=='trade':
-        require(d.get('action') in ['search','counter','approve','accept','review','reject','withdraw'],'Invalid action.')
+        require(d.get('action') in ['search','adjust','counter','approve','accept','review','reject','withdraw'],'Invalid action.')
         require(d.get('room')==s['room'],'Match changed. Refresh to continue.')
         s=exchange.execute(db,*viewer,d)
     elif op in ('upload','download'):
@@ -47,7 +52,7 @@ def perform(db,op,cookie,d,raw):
             return (row[0],content),None
     s.pop('maximum',None)
     s['private']=True
-    return s,None
+    return exchange.marketplace(db,s),None
 
 def execute(op,cookie,d,raw):
     for _ in range(4):

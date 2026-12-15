@@ -10,3 +10,8 @@ __pycache__/
 .vercel/
 .DS_Store
 *.log
+
+# VPS-only scheduler material
+worker/*.key
+worker/*.log
+worker/*.pid

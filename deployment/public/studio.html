@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loopact · Try the agents</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/studio.css"></head>
+<body><header><nav><a href="/"><strong><img src="/logo.svg" width="36" alt="">Loopact</strong></a><span class="demo">Sandbox</span><span class="spacer"></span><a class="mint" href="/workspace.html#signin">Sign in with ASI Wallet ↗</a></nav></header>
+<main>
+<h1>What would you trade?</h1>
+<p>Try your own skills with sample partners. Nothing gets published here.</p>
+<form id="prompt"><input aria-label="Describe your trade" maxlength="350" required placeholder="I offer photography and need SEO"><button>Fill in my skills</button></form>
+<div class="studio">
+<section class="side">
+<div class="line"><h2>Set the terms</h2><select aria-label="Group size" id="size"><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option selected value="5">5 people</option></select></div>
+<form id="trade">
+<div class="pair"><label>I offer<input id="give" required maxlength="56" value="Photography"></label><label>I need<input id="get" required maxlength="56" value="SEO"></label></div>
+<div class="trio"><label>I can give<input id="cap" type="number" min="1" max="168" required value="4"></label><label>I want<input id="target" type="number" min="1" max="168" required value="5"></label><label>My minimum<input id="floor" type="number" min="1" max="168" required value="2"></label></div>
+<p>All limits are in hours. Change a partner’s offer below to see how the deal changes.</p>
+<div id="partners"></div>
+<button class="primary" id="run">Negotiate with 5 agents</button>
+</form>
+</section>
+<section class="map"><div class="line bar"><h2>Who helps whom</h2><span class="pill" id="stage">Draft</span></div><div id="graph"></div>
+<div id="result" aria-live="polite"></div></section></div>
+</main><script type="module" src="/studio.js"></script></body></html>

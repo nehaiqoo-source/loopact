@@ -1,6 +1,28 @@
 # Loopact
 
-You can build a landing page, but you need a launch video. The editor wants a logo, and the designer needs a landing page. Loopact connects the three of you, asks the editor how much footage they can deliver and sends everyone the same proposal for approval.
+You take product photos and need SEO help. The person who can help wants a Python developer. Loopact looks for a chain of people whose skills fit together, then asks each person’s Fetch.ai agent how many hours they can offer.
+
+[Try a five-person trade](https://loopact-skill-exchange.vercel.app/studio.html) · [Open your wallet workspace](https://loopact-skill-exchange.vercel.app/workspace.html#signin) · [Watch the narrated demo](https://loopact-skill-exchange.vercel.app/agents.mp4)
+
+## Try changing the deal
+
+The studio starts with five sample partners including you. Set your minimum to five hours. Kai can only offer three, so no deal goes through. Lower your minimum to two and run it again. You offer four hours of photography and get three hours of SEO. The other participants review their own commitments.
+
+The studio uses a disposable database. Follow the wallet link to review your own request. Sample partners never enter the live marketplace.
+
+## How real exchanges work
+
+- Type any skill in the offer and request fields. Common aliases like “SEO” and “search engine optimization” match. Other labels need the same spelling after case and whitespace normalization. Try “Photography → SEO” for a draft. The parser recognizes a few sentence patterns in English, Hindi, Hinglish, Spanish and French. It can miss informal phrasing.
+- Set the most time you can give, your target and your minimum. Keep the brief specific. A listing stays private unless you choose to show it to signed-in members. Matches can read each other’s briefs.
+- The server looks for a direct swap first, then loops of up to five people. It checks deadlines, hours and any video limits. It considers up to 20,000 candidate steps per search. It does not promise the best possible trade.
+- Once a group fits, one short-lived Fetch.ai uAgent per person requests a quote from their provider. Agents use the limits saved with each listing. A counteroffer clears earlier approvals. Work starts only when everyone approves.
+- After the final handoff, recipients can rate their provider. Profiles show completed trades, average stars and vote count. These are wallet histories. A wallet does not establish a unique human identity.
+
+## Background matching
+
+A new or changed listing triggers a search even if other participants are offline. A separate worker calls a signed maintenance endpoint every 15 minutes to check waiting listings and clear expired proposals. Its response has no account data. The worker stores its signing key on the VPS. The web project keeps only the public verification key in `LOOPACT_TICK_PUBLIC` (base64 DER Ed25519). Never commit the signing key. For a separate deployment, generate your own pair.
+
+The installed worker runs from `/opt/loopact` under an unprivileged numeric UID. After a reboot, start it from that directory with `sh launch.sh`. The web app can still match new requests while the worker is down.
 
 [Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
 
@@ -8,7 +30,7 @@ You can build a landing page, but you need a launch video. The editor wants a lo
 
 ## Fetch.ai integration
 
-In ASI:One, send “I offer a landing page and need a 60-second launch video.” The public @loopact agent runs on Agentverse and uses the deployed Vercel quote API. No local server is required for this chat. The optional mailbox version has a separate address.
+In ASI:One, send “I offer a landing page and need a 60-second launch video.” For custom work, try “I offer photography and need SEO.” The backend returns a link to review the request in the wallet workspace. The public @loopact agent runs on Agentverse and uses the deployed Vercel quote API. No local server is required for this chat. The optional mailbox version has a separate address.
 
 Ask “Can the editor do 60 seconds?” The chat agent acknowledges the request, asks an editor uAgent for a quote and compares the response against the requester's minimum. Try a counteroffer, then withdraw Alex. The replacement has to satisfy both sides of the exchange. Everyone reviews the new terms.
 
@@ -58,11 +80,11 @@ Review the proposal in each account. A duration change clears approvals. After e
 
 - This local pilot uses Python's HTTP server on loopback, SQLite and username/password accounts. Keep it off the public internet. It has no password recovery, hosted access, automatic deletion, malware scanner or file encryption at rest. Use non-sensitive test files up to 10 MB. Uploaded content is untrusted.
 - Data persists in demo.sqlite3. Exclude it from source control. The person running this machine can read it. A paused exchange requires manual intervention. There is no dispute console.
-- Time budgets are recorded for users. Personal matching checks service compatibility, date and duration bounds. Agree on detailed specifications with collaborators separately.
+- The legacy local interface has fewer controls than the hosted wallet workspace. Matching checks skill, hours, dates and video limits. Agree on detailed specifications with collaborators separately.
 - Fetch.ai agents exchange structured messages locally and use explicit rules for supported services and duration quotes. The sample roster is separate from account matches. Publication is opt-in. See [agent setup](agents/README.md).
 
 ## Checks
 
-Run `python3 -B -m unittest test_server test_exchange` in this directory. Inside agents, run `python3 -B test_gateway.py` and `uv run --python 3.12 --with-requirements requirements.txt python -B test_loopact.py`.
+Run `python3 -B tests/test_market.py` for marketplace checks. To exercise the message protocol, run `LOOPACT_DELEGATES=1 uv run --python 3.12 --with-requirements deployment/requirements.txt python -B tests/test_market.py`. Run `python3 -B -m unittest test_server test_exchange` in this directory. Inside agents, run `python3 -B test_gateway.py` and `uv run --python 3.12 --with-requirements requirements.txt python -B test_loopact.py`.
 
 Geist and Lucide licenses are in public. Demo portraits come from Pravatar.

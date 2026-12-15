@@ -1,5 +1,6 @@
 """Loopact Chat Protocol bridge and in-process uAgent round trip."""
 import asyncio
+from skills import parse, draft_link
 import json
 import re
 import secrets
@@ -63,9 +64,17 @@ def chat_protocol(bridge, editor, source):
             state = await asyncio.to_thread(source)
             answer = await summarize(state, msg.text(), bridge, editor(), None)
             if state.get("public_sample"):
+                try:
+                    parsed = parse(msg.text())
+                except ValueError:
+                    parsed = None
                 code = draft(msg.text())
                 if code:
-                    answer += f"\nLocal workspace draft: {code}. Review before matching."
+                    answer += f"\nWorkspace draft: {code}. Review before matching."
+                if parsed:
+                    if parsed['offer'] not in ('Landing page','Launch video','Logo design') or parsed['need'] not in ('Landing page','Launch video','Logo design'):
+                        answer = f"Offer {parsed['offer']} for {parsed['need']}. Your limit is {parsed['hours']}h. Sign in to search real listings."
+                    answer += '\nReview your request before publishing: ' + draft_link(parsed)
         except (OSError, KeyError, ValueError, TypeError, TimeoutError):
             answer = "I couldn't read the Loopact sandbox. Check that the server is running."
         await ctx.send(sender, ChatMessage(content=[TextContent(answer), EndSessionContent()]))

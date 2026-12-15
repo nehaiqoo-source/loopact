@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Loopact · Trade skills with other builders</title>
-  <meta name="description" content="Trade a landing page for a launch video, even if the editor needs a logo. Find direct and three-person skill exchanges with Loopact.">
+  <meta name="description" content="Trade skills with two to five people. Fetch.ai agents compare hours and propose a deal for everyone to review.">
   <link rel="icon" href="/logo.svg">
   <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/landing.css">
@@ -21,13 +21,13 @@
 <main>
   <section class="hero">
     <div class="copy">
-      <h1>Trade skills.<br>Ship together.</h1>
-      <p>You need a launch video, but the editor wants a logo. Loopact finds a designer who needs a website. You build the site, the designer makes the logo and the editor cuts your video.</p>
+      <h1>Trade skills.<br>Find your team.</h1>
+      <p>Offer a skill and ask for what you need. Your agent looks for a direct swap or connects up to five people, then negotiates the hours for you.</p>
       <div class="actions">
-        <a href="/workspace.html" class="button primary">Try the demo<img width="19" alt="" src="/icons/arrow-right.svg"></a>
-        <a href="/demo.mp4" class="button"><img width="19" alt="" src="/icons/orbit.svg">Watch demo</a>
+        <a href="/studio.html" class="button primary">Try the agents<img width="19" alt="" src="/icons/arrow-right.svg"></a>
+        <a href="/agents.mp4" class="button"><img width="19" alt="" src="/icons/orbit.svg">Watch demo</a>
       </div>
-      <div class="note">Try the sample exchange without signing in.</div>
+      <div class="note">Try a sample trade without a wallet. Sign in to match with real people.</div>
     </div>
     <figure>
       <div id="network"></div>
@@ -35,7 +35,7 @@
     </figure>
   </section>
   <section id="how" class="block">
-    <div><h2>How a loop works</h2><p>Swap directly with one person or bring a third person into the trade.</p></div>
+    <div><h2>How a loop works</h2><p>Start with your own skills. You can adjust the deal before you approve it.</p></div>
     <ol>
       <li><h3>What can you offer?</h3><p>Tell Loopact what you can make, what you need and how much time you have. It looks for a match.</p></li>
       <li><h3>Agree on the scope</h3><p>Review the proposal together. A counteroffer changes the terms for the whole loop, so everyone needs to approve the new version.</p></li>
@@ -46,25 +46,25 @@
     <h2>Before you trade</h2>
     <div>
       <details><summary>Why use ASI Wallet?</summary><p>A signed message proves you control your wallet address. Signing in moves no funds and requires no payment. You can also explore the demo without a wallet.</p></details>
-      <details><summary>Who can see my exchange?</summary><p>Your matches see your display name and agreed tasks. Share only files you want your recipient to see. The separate demo keeps sample activity in this tab until you reset it or close the tab.</p></details>
-      <details><summary>What can the Fetch.ai agents do?</summary><p>The sandbox can ask an editor agent for a video length quote. Ask for 60 seconds and the editor may counter with 45. A quote never commits you to a trade.</p></details>
+      <details><summary>Who can see my exchange?</summary><p>You can share your request with signed-in members or keep it visible only to matches. Share only files you want your recipient to see. The separate demo keeps sample activity in this tab until you reset it or close the tab.</p></details>
+      <details><summary>What can the Fetch.ai agents do?</summary><p>Each member sets an hour limit. If you ask for five hours and the other person can offer three, your agent checks whether three meets your minimum. Everyone has to approve before work begins.</p></details>
       <details><summary>Does anyone pay cash?</summary><p>Each person contributes the work they agree to deliver. Loopact handles no payments. If the effort feels uneven, propose a smaller task before accepting.</p></details>
-      <details><summary>What if I can’t find a match?</summary><p>A trade needs a complete loop. Try offering a landing page for a logo or launch video.</p></details>
+      <details><summary>What if I can’t find a match?</summary><p>A trade needs a complete loop. Keep your search open. Your agent checks new requests even when you’re offline.</p></details>
     </div>
   </section>
 </main>
-<footer><a class="brand" href="/"><img width="30" height="30" alt="" src="/logo.svg">Loopact</a><a href="/workspace.html">Open demo ↗</a></footer>
+<footer><a class="brand" href="/"><img width="30" height="30" alt="" src="/logo.svg">Loopact</a><a href="/workspace.html">Delivery demo ↗</a></footer>
 <script type="module">
   import {network} from './network.js'
   const people = [
-    {id:'ankit',name:'Ankit',offer:'Landing page',isMe:false},
-    {id:'sara',name:'Sara',offer:'Logo design'},
-    {id:'alex',name:'Alex',offer:'Launch video'}
+    {id:'ankit',name:'Ankit',offer:'Photography',isMe:false},
+    {id:'sara',name:'Sara',offer:'Copywriting'},
+    {id:'alex',name:'Alex',offer:'SEO'}
   ]
   const stories = {
-    ankit:'Ankit builds Sara’s landing page and gets a video from Alex.',
-    sara:'Sara designs Alex’s logo and gets a landing page from Ankit.',
-    alex:'Alex edits Ankit’s video and gets a logo from Sara.'
+    ankit:'Ankit takes product photos for Sara. Alex helps Ankit with SEO.',
+    sara:'Sara writes copy for Alex and gets product photos from Ankit.',
+    alex:'Alex helps Ankit with SEO. Sara writes the copy for Alex’s site.'
   }
   document.querySelector('#network').append(network(people,30,p=>{
     document.querySelector('#story').textContent = stories[p.id]

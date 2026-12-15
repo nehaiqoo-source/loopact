@@ -8,6 +8,18 @@
     "api/negotiate.py": {
       "includeFiles": "*.py",
       "maxDuration": 30
+    },
+    "api/trade.py": {
+      "includeFiles": "*.py",
+      "maxDuration": 45
+    },
+    "api/sweep.py": {
+      "includeFiles": "*.py",
+      "maxDuration": 45
+    },
+    "api/preview.py": {
+      "includeFiles": "*.py",
+      "maxDuration": 45
     }
   },
   "redirects": [
