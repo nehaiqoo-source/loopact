@@ -16,6 +16,12 @@ If you have a project budget, you can also compare quotes that combine money and
 
 These demos use sample participants and illustrative prices. They don't contact providers or publish requests.
 
+### Check the hours before agreeing
+
+In [Try the agents](https://loopact-skill-exchange.vercel.app/studio.html), negotiate with the default group. You give 4h and get 3h, so the proposal flags a 25% gap. Choose **Rebalance deal** and **Reduce my offer to 3h**. The agents check the revised terms and return a new proposal. You can also keep the original terms if the work feels fair.
+
+The table shows each person’s net hours (received minus given). Matching your hours can leave someone else with a gap. In a signed-in exchange, use **Counter hours** to propose a change. Everyone must approve the revised terms.
+
 ![Five agents propose a trade in photography, copywriting, illustration, Python development and SEO](docs/five-agent-trade.png)
 
 ## Ask the agent on ASI:One

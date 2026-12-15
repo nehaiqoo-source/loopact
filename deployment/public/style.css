@@ -36,3 +36,15 @@ button,.primary,.ghost{transition:background-color .18s,border-color .18s,box-sh
 .primary:hover:not(:disabled){box-shadow:0 4px 26px #63f4c125}
 :where(button,a,input,textarea,select):focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){button,.primary,.ghost{transition:none}}
+
+.hour-check{padding:15px;border:1px solid #29574e;background:#102320;border-radius:13px;overflow-wrap:anywhere;line-height:1.5}
+.hour-check b{color:var(--mint)}
+.hour-check.uneven{background:#251f19;border-color:#644a2a}
+.hour-check.uneven b{color:#ffcb84}
+.hour-check p{margin:6px 0;color:inherit}
+.hour-check small{display:block;color:#c0c7d0;font-size:13px}
+.hour-check table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:12px 0}
+.hour-check caption{text-align:left;color:#c0c7d0}
+.hour-check :is(th,td){text-align:right;padding:5px 1px;border-bottom:1px solid #ffffff18}
+.hour-check th:first-child{text-align:left;max-width:7em}
+.hour-check button{margin-top:10px;width:100%;white-space:normal}

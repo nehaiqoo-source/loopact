@@ -11,3 +11,7 @@ input,label{min-width:0}label{margin:0 0 16px}
 #result b{font-size:18px}#result div{margin:6px 0;color:#b7c5cf}
 #run{padding:14px}
 @media(max-width:850px){.studio{grid-template-columns:1fr}#prompt{grid-template-columns:1fr}nav{padding:12px 0}.demo{display:none}nav a{font-size:12px}.peer{grid-template-columns:48px 1fr 60px}.trio label{font-size:12px}}
+#partnerInfo{margin:0 24px;color:var(--mint)}
+#result summary{cursor:pointer;margin-top:14px}
+#result .hour-check button:first-of-type{background:var(--mint);color:#09221b}
+@media(max-width:480px){#result{margin:12px}.hour-check{padding:10px}}

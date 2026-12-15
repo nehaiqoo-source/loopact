@@ -1,3 +1,4 @@
+import {hourCheck} from './fairness.js'
 import {network} from './network.js'
 const $=id=>document.getElementById(id)
 const names=['You','Mira','Sam','Zoe','Kai']
@@ -11,7 +12,12 @@ function reset(){
  generation++
  const group=rows()
  $('stage').textContent='Draft'
- $('graph').replaceChildren(network(group,0,p=>{$('result').textContent=p.name+' · Offers '+p.offer+' and needs '+p.need+'.'}))
+ const info=document.createElement('p')
+ info.id='partnerInfo'
+ info.setAttribute('aria-live','polite')
+ $('partnerInfo')?.remove()
+ $('graph').after(info)
+ $('graph').replaceChildren(network(group,0,p=>{info.textContent=p.name+' · Offers '+p.offer+' and needs '+p.need+'.'}))
  $('result').textContent='Each partner asks for four hours and accepts at least one. Your agent uses your own limits.'
 }
 function partners(){
@@ -53,8 +59,8 @@ $('prompt').onsubmit=async e=>{
  }catch{$('prompt').querySelector('input').setCustomValidity('Try “Photography → SEO” or “I offer photography and need SEO”.');$('prompt').reportValidity()}
 }
 $('prompt').oninput=e=>e.target.setCustomValidity('')
-$('trade').onsubmit=async e=>{
- e.preventDefault()
+$('trade').onsubmit=e=>{e.preventDefault();negotiate()}
+async function negotiate(previous=null){
  const members=rows(),id=++generation,out=$('result')
  $('run').disabled=true
  $('stage').textContent='Negotiating'
@@ -69,14 +75,60 @@ $('trade').onsubmit=async e=>{
    return
   }
   $('stage').textContent='Proposed'
-  out.innerHTML='<b></b>'
-  out.firstChild.textContent='You give '+result.effort[0]+'h and receive '+result.effort.at(-1)+'h.'
+  const panel=hourCheck(result.people,result.effort)
+  out.replaceChildren(panel)
+  if(previous){
+   const before=document.createElement('p')
+   before.textContent='Previous proposal · Give '+previous[0]+'h, receive '+previous.at(-1)+'h.'
+   panel.prepend(before)
+  }
+  const give=result.effort[0], get=result.effort.at(-1)
+  if(give!==get){
+   const options=document.createElement('div')
+   options.hidden=true
+   const button=(parent,text,handle)=>{
+    const el=document.createElement('button')
+    el.type='button'
+    el.textContent=text
+    el.onclick=handle
+    parent.append(el)
+    return el
+   }
+   const toggle=button(panel,'Rebalance deal',()=>{
+    options.hidden=!options.hidden
+    toggle.setAttribute('aria-expanded',String(!options.hidden))
+   })
+   toggle.setAttribute('aria-expanded','false')
+   panel.append(options)
+   const retry=(field,hours)=>{
+    $(field).value=hours
+    negotiate(result.effort)
+   }
+   const last=members.at(-1)
+   if(give>get){
+    button(options,'Reduce my offer to '+get+'h',()=>retry('cap',get))
+    if(last.hours>get){
+     const ask=Math.min(give,last.hours)
+     button(options,'Request '+ask+'h from '+last.name,()=>retry('target',ask))
+    }else options.append(last.name+' can offer at most '+last.hours+'h.')
+   }else{
+    const ask=Math.max(give,members[0].floor)
+    if(ask<get)button(options,'Request '+ask+'h instead',()=>retry('target',ask))
+    if(give<members[1].target)button(options,'Increase my offer to '+Math.min(members[1].target,get)+'h',()=>retry('cap',Math.min(members[1].target,get)))
+    if(!options.childElementCount)options.append('Your minimum and the next person’s target prevent a closer match.')
+   }
+   button(options,'Keep current terms',()=>{toggle.click();toggle.focus()})
+  }
+  const routes=document.createElement('details')
+  routes.innerHTML='<summary>Who delivers what</summary>'
+  out.append(routes)
   result.people.forEach((p,i)=>{
    const row=document.createElement('div')
    row.textContent=p.name+' → '+result.people[(i+1)%members.length].name+' · '+p.offer+' · '+result.effort[i]+'h'
-   out.append(row)
+   routes.append(row)
   })
   const link=document.createElement('a');link.href=result.draft;link.textContent='Review my request with ASI Wallet ↗';out.append(link)
+  if(previous || panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'center'})
  }catch(err){if(id===generation){$('stage').textContent='Try again';out.textContent=err.message}}
  finally{$('run').disabled=false}
 }

@@ -1,3 +1,4 @@
+import {hourCheck} from './fairness.js'
 import {network} from './network.js'
 const $=q=>document.querySelector(q),root=$('#app'),modal=$('dialog')
 let s,busy=false
@@ -134,6 +135,17 @@ function render(){
  const terms=`<div class="box"><small class="purple">You give</small><b>${label(me.offer)}</b>To ${esc(ps[1]?.name)} ${s.effort?s.effort[0]+'h':''}<p>${esc(ps[1]?.brief)}</p></div><div class="box"><small class="mint">You receive</small><b>${label(me.need)}</b>From ${esc(prev.name)} ${s.effort?s.effort.at(-1)+'h':''}<p>${esc(me.brief)}</p></div><p>Due ${esc(s.deadline)} UTC · One revision</p>`
  const controls=pro?`<h2>Review proposal</h2>${s.effort?action('adjust','Counter hours'):''}<small>Expires ${new Date(s.expires*1000).toLocaleString()}</small>${ps.map(p=>`<div class="line">${esc(p.name)}<span class="mint">${s.approved.includes(p.id)?'Approved':'Pending'}</span></div>`).join('')}${s.approved.includes(me.id)?'':action('approve','Approve my part','primary')}${ps.some(p=>p.offer==='Launch video')?action('counter','Counteroffer'):''}`:''
  root.innerHTML=`<div class="line"><div><h1>Hi, ${esc(me.name)}</h1><p>Personal agent · ${reputation(me)}</p></div>${next}</div><div class="member"><section class="map"><div class="line bar"><h2>${ps.length>2?ps.length+'-person exchange':ps.length===2?'Direct swap':'Your network'}</h2><span class="pill">${s.paused?'Paused':s.status}</span></div><div id="graph"></div>${ps.length>1?'<div class="routes">'+ps.map((p,i)=>`<div><strong>${esc(p.name)} → ${esc(ps[(i+1)%ps.length].name)}</strong>${label(p.offer)} ${s.effort?' · '+s.effort[i]+'h':''}<small>${esc(ps[(i+1)%ps.length].brief)}</small></div>`).join('')+'</div>':''}</section><aside><section class="side">${ps.length===1?`<h2>${s.status==='idle'?'What can you trade?':'Searching for a match'}</h2><p>${s.status==='idle'?'Create a request to match with other accounts on this server.':esc(me.offer)+' for '+esc(me.need)+'. Your agent checks new listings automatically.'}</p>${action('new',s.status==='idle'?'Set up my request':'Update preferences','primary')}<a href="/workspace.html">Explore the sample exchange</a>${action('import','Import agent draft')}${s.status==='searching'?action('stop','Stop search','ghost'):''}`:terms+(s.paused?'<p>Paused for review. No further submissions are allowed.</p>':pro?controls:handoff(me,prev))}</section></aside></div><section><h2 class="bar">Agent activity</h2>${s.events.slice().reverse().map(e=>`<div class="log">${esc(e)}</div>`).join('')}</section>${market()}`
+ if(pro && !s.paused && s.effort?.length===ps.length && ps.length>1){
+  const panel=hourCheck(ps,s.effort)
+  if(s.effort[0]!==s.effort.at(-1)){
+   const tip=document.createElement('p')
+   const give=s.effort[0], get=s.effort.at(-1)
+   tip.textContent=give>get?'Try offering '+get+'h if the recipient’s minimum allows it.':
+    give>=s.floor?'You can request '+give+'h instead.':'Matching your offer would put you below your minimum of '+s.floor+'h.'
+   panel.append(tip)
+  }
+  $('[data-a="adjust"]').before(panel)
+ }
  if($('#filter'))$('#filter').oninput=e=>document.querySelectorAll('.cards article').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(e.target.value.toLowerCase()))
  $('#graph').append(network(ps.map((p,i)=>({...p,isMe:i===0})),s.seconds,p=>pop(esc(p.name),`<p>Offers ${label(p.offer)}<br>Needs ${label(p.need)}<br>${reputation(p)}</p>`)))
  if($('#upload'))$('#upload').onsubmit=e=>{e.preventDefault();const file=$('input[type=file]').files[0]
