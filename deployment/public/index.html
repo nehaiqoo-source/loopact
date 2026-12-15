@@ -14,6 +14,7 @@
   <a href="/" class="brand"><img src="/logo.svg" alt="" width="39" height="39">Loopact</a>
   <span class="version">Beta</span>
   <a class="jump" href="/deals.html">Deal manager</a>
+  <a class="jump" href="#how">How it works</a>
   <a class="jump" href="#questions">FAQ</a>
   <a class="button compact primary wallet" href="/workspace.html#signin">Sign in with ASI Wallet</a>
   <a href="https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca" class="button compact">Chat on ASI:One</a>
@@ -22,16 +23,22 @@
   <section class="hero">
     <div class="copy">
       <h1>Trade skills.<br>Find your team.</h1>
-      <p>Offer a skill and ask for what you need. Your agent looks for a direct swap or connects up to five people, then negotiates the hours for you.</p>
+      <p>Tell Loopact what you can do and what you need. Fetch.ai agents find a swap for up to five people and negotiate the hours. You decide whether to accept.</p>
       <div class="actions">
         <a href="/studio.html" class="button primary">Try the agents<img width="19" alt="" src="/icons/arrow-right.svg"></a>
         <a href="/deals.html" class="button"><img width="19" alt="" src="/icons/orbit.svg">Plan a project</a>
       </div>
-      <div class="note">Try a sample trade without a wallet. <a href="/launch.mp4">Watch the 59-second demo ↗</a></div>
+      <div class="note"><a href="/launch.mp4">▶ &nbsp; Watch the demo</a> &nbsp; · &nbsp; Try both tools without a wallet.</div>
     </div>
     <figure>
+      <svg class="waves" aria-hidden="true" viewBox="0 0 800 560">
+        <defs><linearGradient id="silk" x2="1" y2=".3">
+          <stop stop-color="#ad85ff"/><stop offset=".58" stop-color="#4ff2c4"/><stop offset="1" stop-color="#91dfff"/>
+        </linearGradient></defs>
+        <g fill="none" stroke="url(#silk)" stroke-width=".85"></g>
+      </svg>
       <div id="network"></div>
-      <figcaption aria-live="polite" id="story">Select anyone to see their side of the trade.</figcaption>
+      <figcaption aria-live="polite" id="story">Pick a face to see what each person gives and gets.</figcaption>
     </figure>
   </section>
   <section id="how" class="block">
@@ -53,9 +60,15 @@
     </div>
   </section>
 </main>
-<footer><a class="brand" href="/"><img width="30" height="30" alt="" src="/logo.svg">Loopact</a><a href="/workspace.html">Delivery demo ↗</a></footer>
+<footer><a class="brand" href="/"><img width="30" height="30" alt="" src="/logo.svg">Loopact</a><a href="/studio.html">Try a swap ↗</a><a href="/deals.html">Plan a project ↗</a><a href="/workspace.html">Delivery demo ↗</a></footer>
 <script type="module">
   import {network} from './network.js'
+  const silk = document.querySelector('.waves g')
+  for (let i = 0; i < 56; i++) {
+    const strand = document.createElementNS(silk.namespaceURI, 'path')
+    strand.setAttribute('d', `M-20 ${275+i*4} C220 ${795-i*12} 490 ${-240+i*14} 830 ${220-i*4}`)
+    silk.append(strand)
+  }
   const people = [
     {id:'ankit',name:'Ankit',offer:'Photography',isMe:false},
     {id:'sara',name:'Sara',offer:'Copywriting'},

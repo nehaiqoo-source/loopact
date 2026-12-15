@@ -1,6 +1,6 @@
 # Loopact
 
-[Live app](https://loopact-skill-exchange.vercel.app/) · [Watch the 59-second demo](https://loopact-skill-exchange.vercel.app/launch.mp4) · [Chat on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Run locally](#run-locally)
+[Live app](https://loopact-skill-exchange.vercel.app/) · [Watch the 59-second demo with English narration](https://loopact-skill-exchange.vercel.app/launch.mp4) · [Chat on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Run locally](#run-locally)
 
 You can take product photos. You need help with SEO. The SEO specialist wants a Python developer. Loopact looks for a chain of people who can help each other, then uses Fetch.ai agents to negotiate hours within each person’s limits.
 
