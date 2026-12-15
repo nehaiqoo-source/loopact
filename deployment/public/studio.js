@@ -60,12 +60,12 @@ $('prompt').onsubmit=async e=>{
 }
 $('prompt').oninput=e=>e.target.setCustomValidity('')
 $('trade').onsubmit=e=>{e.preventDefault();negotiate()}
-async function negotiate(previous=null){
+async function negotiate(previous=null,sample=false){
  const members=rows(),id=++generation,out=$('result')
- $('run').disabled=true
+ $('run').disabled=$('sample').disabled=true
  $('stage').textContent='Negotiating'
  out.textContent='Fetch.ai agents are comparing the hours each person can give and accept…'
- if(innerWidth<850)out.scrollIntoView({behavior:'smooth',block:'center'})
+ if(innerWidth<850 && !sample)out.scrollIntoView({block:'center'})
  try{
   const result=await api({members})
   if(id!==generation)return
@@ -130,6 +130,28 @@ async function negotiate(previous=null){
   const link=document.createElement('a');link.href=result.draft;link.textContent='Review my request with ASI Wallet ↗';out.append(link)
   if(previous || panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'center'})
  }catch(err){if(id===generation){$('stage').textContent='Try again';out.textContent=err.message}}
- finally{$('run').disabled=false}
+ finally{$('run').disabled=$('sample').disabled=false}
+}
+// Save the original draft once, even if the visitor repeats the sample.
+let savedTerms=null
+$('sample').onclick=()=>{
+ if(!savedTerms){
+  savedTerms={size:$('size').value,fields:Array.from($('trade').querySelectorAll('input'),el=>[el.id,el.value])}
+ }
+ $('size').value='5'
+ $('trade').reset()
+ partners()
+ $('sampleNote').hidden=false
+ $('graph').scrollIntoView({block:'center'})
+ negotiate(null,true)
+}
+$('restore').onclick=()=>{
+ $('size').value=savedTerms.size
+ partners()
+ for(const [id,value] of savedTerms.fields)$(id).value=value
+ savedTerms=null
+ $('sampleNote').hidden=true
+ reset()
+ $('give').focus()
 }
 partners()

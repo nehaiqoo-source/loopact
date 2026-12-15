@@ -3,7 +3,11 @@
 <main>
 <h1>What would you trade?</h1>
 <p>Try your own skills with sample partners. Nothing gets published here.</p>
+<div class="quick-start">
 <form id="prompt"><input aria-label="Describe your trade" maxlength="350" required placeholder="I offer photography and need SEO"><button>Fill in my skills</button></form>
+<button id="sample" type="button" class="primary">Run sample negotiation</button>
+</div>
+<div id="sampleNote" hidden>Sample trade · You and four partners <button type="button" id="restore">Restore my terms</button></div>
 <div class="studio">
 <section class="side">
 <div class="line"><h2>Set the terms</h2><select aria-label="Group size" id="size"><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option selected value="5">5 people</option></select></div>

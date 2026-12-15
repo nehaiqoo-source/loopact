@@ -8,6 +8,8 @@ If you have a project budget, you can also compare quotes that combine money and
 
 ## Try it without a wallet
 
+Open [Try the agents](https://loopact-skill-exchange.vercel.app/studio.html) and click **Run sample negotiation**. Five agents negotiate a photography-for-SEO exchange. If you already entered a trade, **Restore my terms** brings back your group, skills and hours in this tab.
+
 | Demo | What to do | Expected result |
 | --- | --- | --- |
 | [Five-person exchange](https://loopact-skill-exchange.vercel.app/studio.html) | Set **My minimum** to 5 and negotiate. Then try 2. | Kai can give only 3 hours. The first trade stalls. The second lets you give 4 hours of photography and receive 3 hours of SEO. |
