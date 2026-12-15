@@ -2,7 +2,7 @@
 
 You take product photos and need SEO help. The person who can help wants a Python developer. Loopact looks for a chain of people whose skills fit together, then asks each person’s Fetch.ai agent how many hours they can offer.
 
-[Try a five-person trade](https://loopact-skill-exchange.vercel.app/studio.html) · [Open your wallet workspace](https://loopact-skill-exchange.vercel.app/workspace.html#signin) · [Watch the narrated demo](https://loopact-skill-exchange.vercel.app/agents.mp4)
+[Try a five-person trade](https://loopact-skill-exchange.vercel.app/studio.html) · [Open your wallet workspace](https://loopact-skill-exchange.vercel.app/workspace.html#signin) · [Watch the narrated demo](https://loopact-skill-exchange.vercel.app/launch.mp4)
 
 ## Hire for a project
 
@@ -18,6 +18,12 @@ The planner suggests three editable tasks totaling 16 hours. At the example rate
 4. Upload both deliveries. Each recipient can download the file, request changes or accept the result. Cash settlement is outside Loopact. Acceptance does not confirm payment.
 
 The manager looks for services listed here when you open or refresh the project. Providers set a price, optional skill credit, turnaround and scope. Quotes must fit the remaining budget and deadline. The app ranks up to ten by estimated cost and turnaround. Sending a proposal runs a Fetch.ai message exchange between two temporary agents. They use numeric limits and never receive wallets or uploaded files. Editing an uncommitted project invalidates old quotes. Pending, active and completed tasks count against the budget; withdrawing a pending proposal releases it.
+
+### Preferences and updates
+
+Under **My preferences**, save a default skill and hourly planning rate, then pick how to rank offers. You can prioritize the lowest cash payment, fewest trade hours, fastest delivery or lowest combined value. A provider can add a short bio and an HTTPS portfolio link to their quotes. Preferences stay with the signed-in wallet. **Enable alerts** asks for browser permission and checks for updates every 90 seconds while this tab stays open. Background tabs may update less often.
+
+On browsers with an installed, ready [Prompt API model](https://developer.chrome.com/docs/ai/prompt-api), **Suggest tasks on this device** drafts an editable task list. The normal planner still works without this model. The optional text review reads up to 5,500 characters of an incoming text delivery and compares them with the brief. The model has no authority to approve, contact a provider or change the budget.
 
 ### What the checks cover
 
@@ -45,7 +51,7 @@ The studio uses a disposable database. Follow the wallet link to review your own
 
 A new or changed listing triggers a search even if other participants are offline. A separate worker calls a signed maintenance endpoint every 15 minutes to check waiting listings and clear expired proposals. Its response has no account data. The worker stores its signing key on the VPS. The web project keeps only the public verification key in `LOOPACT_TICK_PUBLIC` (base64 DER Ed25519). Never commit the signing key. For a separate deployment, generate your own pair.
 
-The installed worker runs from `/opt/loopact` under an unprivileged numeric UID. After a reboot, start it from that directory with `sh launch.sh`. The web app can still match new requests while the worker is down.
+The installed worker runs from `/opt/loopact` under an unprivileged numeric UID. The systemd unit starts at boot and retries ten seconds after a crash. Check it with `systemctl status loopact.service`. The unit and application files stay under `/opt/loopact`. Only the service links live under `/etc/systemd/system`. The web app can still match new requests while the worker is down.
 
 [Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
 

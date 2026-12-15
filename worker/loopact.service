@@ -1,0 +1,27 @@
+[Unit]
+Description=Loopact signed matching worker
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=/opt/loopact
+Environment=HOME=/opt/loopact TMPDIR=/opt/loopact PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/setpriv --reuid=47291 --regid=47291 --clear-groups --no-new-privs /usr/bin/flock -n -F /opt/loopact/worker.lock /usr/bin/python3 -B /opt/loopact/check.py
+Restart=always
+RestartSec=10s
+TimeoutStopSec=15s
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/loopact/worker.lock
+ProtectHome=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID
+StandardOutput=append:/opt/loopact/worker.log
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target

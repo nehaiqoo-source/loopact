@@ -1,3 +1,5 @@
+import {ready,suggest,review} from './assistant.js'
+let hasAI=false
 const $=id=>document.getElementById(id), form=$('project'), modal=document.querySelector('dialog')
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const money=n=>'₹'+Number(n).toLocaleString('en-IN')
@@ -123,6 +125,7 @@ async function commit(data,key,file){
   const result=await request(data,file)
   if(!result)return sign()
   state=result
+  if(data.action==="profile")applyPrefs()
   modal.close()
   dashboard();show(key);notice('Saved.')
   if(['create','edit'].includes(data.action)){editing=null;$('save').textContent='Save and find providers';$('newplan').hidden=true;sessionStorage.removeItem('dealDraft');scrollTo(0,0)}
@@ -154,7 +157,7 @@ function job(t){
  const mine=t.client?'client':'provider',other=t.client?'provider':'client'
  let body=''
  if(t.status==='open'){
-  body=t.quotes.map((q,i)=>`<div class="quote"><div class="rowtop"><b>${esc(q.alias)} · ${q.days} days</b><b class="mint">${cost(q)}</b></div><p>${esc(q.scope)}</p><p>List price ${money(q.fee)}${q.hours?' · You deliver '+esc(t.offer)+' ('+q.fmt.toUpperCase()+')':''}</p><div class="actions">${btn('invite-'+i,'Review proposal',true)}</div></div>`).join('')||'<p>No provider fits the skill, remaining budget and delivery date yet. Refresh to check again.</p>'
+  body=t.quotes.map((q,i)=>`<div class="quote"><div class="rowtop"><b>${esc(q.alias)} · ${q.days} days</b><b class="mint">${cost(q)}</b></div><p>${esc(q.scope)}</p><p>${esc(q.bio)} ${q.portfolio?'<a class="mint" rel="noopener noreferrer" target="_blank" href="'+esc(q.portfolio)+'">Portfolio ↗</a>':''}</p><p>List price ${money(q.fee)}${q.hours?' · You deliver '+esc(t.offer)+' ('+q.fmt.toUpperCase()+')':''}</p><div class="actions">${btn('invite-'+i,'Review proposal',true)}</div></div>`).join('')||'<p>No provider fits the skill, remaining budget and delivery date yet. Refresh to check again.</p>'
  }else{
   body=`<p>${esc(t.alias)} · ${esc(t.scope)}</p><h3 class="mint">${cost(t)} ${t.hours?' · '+esc(t.offer)+' in '+t.returnFmt.toUpperCase():''}</h3>`
   if(t.status==='pending')body+='<div class="actions">'+(t.turn===mine?btn('approve','Approve terms',true)+btn('counter','Counteroffer'):'Waiting for the other person.')+btn('cancel','Withdraw')+'</div>'
@@ -162,7 +165,7 @@ function job(t){
    const own=t.files[mine],incoming=t.files[other]
    if(own)body+='<p>Your file · '+(own.accepted?'Accepted':'Awaiting review')+'</p>'
    else if(!t.client||t.hours)body+=`<p>${esc(t[mine+'Fix'])}</p><label>Submit ${t.client?t.returnFmt:t.fmt} · 3 MB max<input type="file"></label><div class="actions">${btn('deliver','Check and send')}</div>`
-   if(incoming)body+=`<div class="quote">${esc(incoming.facts.join(' · '))}<p>SHA-256 · ${esc(incoming.sha256)}</p><p>Review the content yourself. Files are not scanned for malware.</p><div class="actions"><a href="/api/deals?${new URLSearchParams({...base,action:'download'})}">Download file</a>${incoming.accepted?'Accepted':btn('accept','Accept work',true)+btn('fix','Ask for changes')}</div></div>`
+   if(incoming)body+=`<div class="quote">${hasAI&&t.client&&incoming.fmt==='txt'?btn('reviewText','Review text on this device'):''}${esc(incoming.facts.join(' · '))}<p>SHA-256 · ${esc(incoming.sha256)}</p><p>Review the content yourself. Files are not scanned for malware.</p><div class="actions"><a href="/api/deals?${new URLSearchParams({...base,action:'download'})}">Download file</a>${incoming.accepted?'Accepted':btn('accept','Accept work',true)+btn('fix','Ask for changes')}</div></div>`
   }
  }
  return `<div class="job" data-i="${index}"><div class="rowtop"><h3>${esc(t.skill)}</h3><span class="pill">${t.status}</span></div><p>${esc(t.brief)} · ${t.fmt.toUpperCase()} ${t.check?' · Required: '+esc(t.check):''}</p><p>${t.deadline<today(0)&&t.status!=='complete'?'Overdue':'Due'} ${t.deadline} UTC</p>${body}</div>`
@@ -170,9 +173,11 @@ function job(t){
 function dashboard(){
  items=[]
  if(!state){
+  $('alerts').hidden=true
   $('jobs').innerHTML=$('offers').innerHTML='<section>Sign in to save projects, offer services and review proposals.<div class="actions">'+btn('sign','Sign in with ASI Wallet',true)+'</div></section>'
   return
  }
+ $('alerts').hidden=!('Notification' in window)
  $('wallet').href='/workspace.html#home';$('wallet').textContent=state.name+' · Workspace ↗'
  $('save').textContent=editing?'Update project':'Save and find providers'
  const refresh='<div class="actions">'+btn('refresh','Refresh offers')+'<small>Proposals reserve your budget. Cash is settled outside Loopact.</small></div>'
@@ -202,6 +207,17 @@ document.addEventListener('click',e=>{
  }
  if(a==='counter')return pop('Counteroffer',`<label>Cash (₹)<input name="cash" type="number" min="0" value="${t.cash}" required></label><label>Trade hours<input name="hours" type="number" min="0" max="${t.cap}" value="${t.hours}" required></label>`,'Propose terms',d=>commit({...base,...d},tab))
  if(a==='fix')return pop('Request a revision','<label>What needs changing?<input required maxlength="220" name="reason"></label>','Send feedback',d=>commit({...base,...d},tab))
+ if(a==='reviewText'){
+  const output=document.createElement('p')
+  e.target.after(output)
+  e.target.disabled=true
+  output.textContent='Comparing the first 5,500 characters with your brief…'
+  fetch('/api/deals?'+new URLSearchParams({...base,action:'download'})).then(async r=>{
+   if(!r.ok)throw Error('No file')
+   output.textContent='AI suggestion · '+await review(t.brief,await r.text())
+  }).catch(()=>{output.textContent='Review unavailable. Check the file manually.'}).finally(()=>{e.target.disabled=false})
+  return
+ }
  if(a==='deliver'){
   const file=card.querySelector('input').files[0]
   if(!file||file.size>3*1024**2)return notice('Choose a file up to 3 MB.')
@@ -209,13 +225,53 @@ document.addEventListener('click',e=>{
  }
  if(a==='approve'||a==='accept'||a==='cancel')return pop(e.target.textContent+'?',`<p>${esc(t.skill)} · ${cost(t)}. ${a==='approve'?'You agree to the work and deadline. Cash is settled separately.':a==='cancel'?'The reserved budget will return to the project.':'This confirms that you reviewed the file.'}</p>`,'Confirm',()=>commit(base,tab))
 })
+let alerted=false,firstLoad=true
+function applyPrefs(){
+ const pref=state?.profile
+ if(!pref?.rate)return
+ form.elements.rate.value=pref.rate
+ if(pref.skill)form.elements.offer.value=pref.skill
+ estimate()
+}
+$('profile').onclick=()=>{
+ if(!state)return sign()
+ const pr=state.profile||{}
+ pop('My preferences',`<small>Save your default skill, planning rate and preferred quote order with this wallet. Only the bio and portfolio appear on your offers.</small>
+ <label>My skill<input name="skill" maxlength="56" value="${esc(pr.skill)}"></label>
+ <label>Planning rate (₹/h)<input name="rate" type="number" min="1" max="100000" value="${pr.rate||500}" required></label>
+ <label>Show first<select name="priority">${Object.entries({value:'Lowest combined value',cash:'Least cash',hours:'Fewest trade hours',days:'Fastest delivery'}).map(([v,l])=>'<option value="'+v+'" '+(pr.priority===v?'selected':'')+'>'+l+'</option>').join('')}</select></label>
+ <label>Experience<input name="bio" maxlength="180" value="${esc(pr.bio)}"></label>
+ <label>Portfolio URL<input name="portfolio" type="url" placeholder="https://" maxlength="240" value="${esc(pr.portfolio)}"></label>`,'Save preferences',d=>commit({...d,action:'profile'},tab))
+}
+$('alerts').onclick=async()=>{
+ try{
+  if(!alerted&&await Notification.requestPermission()!=='granted')return notice('Allow browser notifications to receive updates.')
+  alerted=!alerted
+  $('alerts').textContent=alerted?'Disable alerts':'Enable alerts'
+  notice(alerted?'Checking for updates while this tab is open.':'Alerts disabled.')
+ }catch{notice('This browser cannot display notifications.')}
+}
+setInterval(async()=>{
+ if(!alerted||!state||busy||modal.open||[...document.querySelectorAll('input[type=file]')].some(x=>x.files?.length))return
+ const old=state
+ try{
+  const fresh=await request()
+  if(!fresh||state!==old||busy||modal.open||!alerted)return
+  if(JSON.stringify(fresh)!==JSON.stringify(old)){
+    state=fresh;dashboard()
+    notice('Your projects or offers changed.')
+    new Notification('Loopact',{body:'An offer or project changed. Open your dashboard to review it.',tag:'loopact'})
+  }
+ }catch{}
+},90000)
 async function refresh(){
  if(busy||modal.open)return
- try{state=await request();dashboard()}catch(e){notice(e.message)}
+ try{state=await request();if(firstLoad&&!draft&&!fromChat&&changes===4)applyPrefs();firstLoad=false;dashboard()}catch(e){notice(e.message)}
 }
 $('newplan').onclick=()=>{editing=null;$('newplan').hidden=true;$('save').textContent='Save and find providers';notice('This will save a new project.')}
 const draft=JSON.parse(sessionStorage.getItem('dealDraft')||'null')
-if(location.hash.startsWith('#brief=')){
+const fromChat=location.hash.startsWith('#brief=')
+if(fromChat){
  $('brief').value=new URLSearchParams(location.hash.slice(1)).get('brief').slice(0,600)
  history.replaceState(null,'','/deals.html')
  $('split').click()
@@ -224,3 +280,16 @@ else if(draft){populate(draft.plan);$('brief').value=draft.text;show(draft.tab)}
 else populate({deadline:today(15),tasks:[{skill:'Landing page',effort:8,fmt:'zip',brief:'Responsive landing page with a working contact link'},{skill:'Logo design',effort:3,fmt:'png',brief:'Transparent logo, minimum 512 by 512 pixels'},{skill:'Digital marketing',effort:5,fmt:'txt',brief:'Launch plan with channels, audience and schedule'}]})
 dashboard()
 refresh()
+
+ready().then(value=>{hasAI=value;$('suggest').hidden=!value})
+$('suggest').onclick=async()=>{
+ const id=++changes,brief=$('brief').value
+ $('suggest').disabled=true
+ try{
+  const tasks=await suggest(brief)
+  if(changes!==id||brief!==$('brief').value)return notice('Your brief changed. Please retry.')
+  populate({tasks})
+  $('explain').textContent='On-device AI suggestions. Check the scope and estimates. Your budget and deadline have not changed.'
+ }catch{notice('The browser model could not draft tasks. Use Build my plan instead.')}
+ finally{$('suggest').disabled=false}
+}

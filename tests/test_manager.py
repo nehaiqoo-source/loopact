@@ -52,6 +52,29 @@ class Deals(unittest.TestCase):
         self.assertEqual((p["leftCash"], p["leftHours"]), (4000, 15))
         self.args["rev"] = 2
 
+    def test_provider_profile(self):
+        with self.assertRaises(ValueError):
+            self.go("p", "profile", portfolio="javascript:invalid")
+        self.go(
+            "p",
+            "profile",
+            bio="Studio",
+            portfolio="https://example.com/",
+            priority="cash",
+            rate=800,
+        )
+        self.go("p", "list", **self.service)
+        other = self.go("b", "list", **dict(self.service, fee=2500, cap=0))
+        self.assertEqual(other["profile"], {})
+        self.go("c", "profile", priority="cash")
+        out = self.go("c", "create", **self.plan)
+        match = out["projects"][0]["tasks"][-1]["quotes"][0]
+        self.assertEqual(match["bio"], "Studio")
+        self.assertNotIn("priority", match)
+        self.assertNotIn("rate", match)
+        out = self.go("c", "profile", priority="hours")
+        self.assertEqual(out["projects"][0]["tasks"][-1]["quotes"][0]["alias"], "b")
+
     def test_parse(self):
         self.assertEqual(len(self.plan["tasks"]), 3)
         self.assertEqual(self.plan["offer"], "Python development")

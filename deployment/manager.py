@@ -301,9 +301,35 @@ def save(db, kind, uid, name, body):
     )
 
 
-def quotes(p, t, listings):
+def preferences(uid, data):
+    from urllib.parse import urlsplit
+
+    portfolio = short(data["portfolio"], 240) if data.get("portfolio") else ""
+    if portfolio:
+        link = urlsplit(portfolio)
+        require(
+            link.scheme == "https"
+            and link.hostname
+            and not link.username
+            and not link.password
+            and not any(c.isspace() for c in portfolio),
+            "Use an HTTPS portfolio URL.",
+        )
+    return dict(
+        id="profile-" + uid,
+        bio=short(data["bio"], 180) if data.get("bio") else "",
+        portfolio=portfolio,
+        skill=clean(data["skill"]) if data.get("skill") else "",
+        rate=integer(data.get("rate", 500), 1, 100000, "Rate"),
+        priority=data.get("priority")
+        if data.get("priority") in ("cash", "hours", "days", "value")
+        else "value",
+    )
+
+
+def quotes(p, t, listings, priority="value"):
     out = []
-    for uid, name, s in listings:
+    for uid, name, s, profile in listings:
         offer = bid(p, t, s)
         if offer:
             out.append(
@@ -311,21 +337,33 @@ def quotes(p, t, listings):
                     **offer,
                     alias=name,
                     service=s["id"],
+                    bio=profile.get("bio", ""),
+                    portfolio=profile.get("portfolio", ""),
                     scope=s["scope"],
                     days=s["days"],
                     fmt=s["fmt"],
                     fee=s["fee"],
                 )
             )
-    return sorted(out, key=lambda q: (q["value"], q["days"], q["cash"]))[:10]
+    return sorted(out, key=lambda q: (q[priority], q["value"], q["days"], q["cash"]))[
+        :10
+    ]
 
 
 def dashboard(rows, uid, name):
     mine = []
     inbox = []
     services = []
-    listings = [(u, n, o) for k, u, n, o in rows if k == "service" and u != uid]
+    profiles = {u: o for k, u, n, o in rows if k == "profile"}
+    prefs = profiles.get(uid, {})
+    listings = [
+        (u, n, o, profiles.get(u, {}))
+        for k, u, n, o in rows
+        if k == "service" and u != uid
+    ]
     for k, u, n, p in rows:
+        if k == "profile":
+            continue
         if k == "service":
             if u == uid:
                 services.append(p)
@@ -351,12 +389,14 @@ def dashboard(rows, uid, name):
             )
             if own:
                 if t["status"] == "open":
-                    item["quotes"] = quotes(p, t, listings)
+                    item["quotes"] = quotes(
+                        p, t, listings, prefs.get("priority", "value")
+                    )
                 mine[-1]["tasks"].append(item)
             else:
                 item["alias"] = n
                 inbox.append(item)
-    return dict(projects=mine, inbox=inbox, services=services, name=name)
+    return dict(projects=mine, inbox=inbox, services=services, name=name, profile=prefs)
 
 
 def perform(db, user, d, raw, transfer):
@@ -365,7 +405,9 @@ def perform(db, user, d, raw, transfer):
     action = d.get("action", "view")
     if action == "view":
         return dashboard(rows, uid, name)
-    if action == "edit":
+    if action == "profile":
+        save(db, "profile", uid, name, preferences(uid, d))
+    elif action == "edit":
         entry = next(
             (
                 r
@@ -397,7 +439,7 @@ def perform(db, user, d, raw, transfer):
             (None, None, None, None),
         )
         require(
-            kind
+            kind in ("project", "service")
             and (
                 kind == "service"
                 or all(t["status"] in ("open", "complete") for t in p["tasks"])

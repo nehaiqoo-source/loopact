@@ -3,10 +3,10 @@
 <title>Loopact · Deal manager</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/deals.css"></head>
 <body><header><nav><a href="/"><strong><img src="/logo.svg" width="36" alt="">Loopact</strong></a><span class="spacer"></span><a href="/studio.html">Swap skills</a><a class="mint" id="wallet" href="/workspace.html#manager">Sign in with ASI Wallet ↗</a></nav></header>
 <main>
-<div class="headline"><div><div class="kicker">DEAL MANAGER</div><h1>What do you need to get done?</h1><p>Plan the work, compare offers and keep track of what you owe.</p></div><button id="sell">Offer a service ↗</button></div>
+<div class="headline"><div><div class="kicker">DEAL MANAGER</div><h1>What do you need to get done?</h1><p>Plan the work, compare offers and keep track of what you owe.</p></div><div class="actions"><button id="profile">My preferences</button><button id="alerts" hidden>Enable alerts</button><button id="sell">Offer a service ↗</button></div></div>
 <div class="switch"><button data-tab="plan" class="selected">Plan a project</button><button data-tab="jobs">My projects</button><button data-tab="offers">Provider inbox</button></div>
 <div id="plan">
-<section class="prompt"><label for="brief">Describe your project</label><textarea id="brief" maxlength="600">I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.</textarea><div class="line"><small>Use a short brief without private details.</small><button class="primary" id="split">Build my plan ↗</button></div></section>
+<section class="prompt"><label for="brief">Describe your project</label><textarea id="brief" maxlength="600">I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.</textarea><div class="line"><small>Use a short brief without private details.</small><button id="suggest" hidden>Suggest tasks on this device</button><button class="primary" id="split">Build my plan ↗</button></div></section>
 <div id="summary"></div><section id="sim"><div class="line"><div><h2>Compare sample offers</h2><p>Three fictional providers per task. No account required.</p></div><div class="actions"><button id="cash">Spend less cash</button><button id="time">Trade fewer hours</button></div></div><div id="basket" aria-live="polite"></div></section>
 <form id="project"><div class="grid">
 <div><div class="line"><h2>Work to hire for</h2><button type="button" id="add">＋ Add task</button></div>
