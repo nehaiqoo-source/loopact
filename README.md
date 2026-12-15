@@ -1,119 +1,78 @@
 # Loopact
 
-You take product photos and need SEO help. The person who can help wants a Python developer. Loopact looks for a chain of people whose skills fit together, then asks each person’s Fetch.ai agent how many hours they can offer.
+[Live app](https://loopact-skill-exchange.vercel.app/) · [Watch the 59-second demo](https://loopact-skill-exchange.vercel.app/launch.mp4) · [Chat on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Run locally](#run-locally)
 
-[Try a five-person trade](https://loopact-skill-exchange.vercel.app/studio.html) · [Open your wallet workspace](https://loopact-skill-exchange.vercel.app/workspace.html#signin) · [Watch the narrated demo](https://loopact-skill-exchange.vercel.app/launch.mp4)
+You can take product photos. You need help with SEO. The SEO specialist wants a Python developer. Loopact looks for a chain of people who can help each other, then uses Fetch.ai agents to negotiate hours within each person’s limits.
 
-## Hire for a project
+If you have a project budget, you can also compare quotes that combine money and work. Everyone reviews the terms before committing. **Loopact does not move money or hold funds in escrow.**
 
-[Open the deal manager](https://loopact-skill-exchange.vercel.app/deals.html). Try “I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.”
+## Try it without a wallet
 
-The planner suggests three editable tasks totaling 16 hours. At the example rate of ₹500 per hour, that comes to ₹8,000. Try **Spend less cash** and **Trade fewer hours** to compare combinations of fictional quotes. The sample prices are assumptions. No provider gets a message.
+| Demo | What to do | Expected result |
+| --- | --- | --- |
+| [Five-person exchange](https://loopact-skill-exchange.vercel.app/studio.html) | Set **My minimum** to 5 and negotiate. Then try 2. | Kai can give only 3 hours. The first trade stalls. The second lets you give 4 hours of photography and receive 3 hours of SEO. |
+| [Deal manager](https://loopact-skill-exchange.vercel.app/deals.html) | Keep the startup example. Click **Build my plan**, then compare **Spend less cash** and **Trade fewer hours**. | The same three tasks cost ₹0 plus 16 hours or ₹4,700 plus 7 hours. The second option gives you 9 hours back. |
+| [Delivery walkthrough](https://loopact-skill-exchange.vercel.app/workspace.html) | Ask the editor for 60 seconds, send the 45-second counteroffer, then withdraw Alex. | Riya joins the revised proposal. Everyone needs to approve again. |
 
-### Try a real quote with two wallets
+These demos use sample participants and illustrative prices. They don't contact providers or publish requests.
 
-1. As a provider, sign in and choose **Offer a service**. List Digital marketing for ₹3,500 with a three-day turnaround. Accept up to five hours of Python development at ₹500 per hour.
-2. With a different wallet, save the startup plan. The marketing task should show a quote of ₹1,000 plus five hours. Review the scope and explicitly send the proposal.
-3. In the provider inbox, counter with ₹1,500 plus four hours. Approve from the project wallet. This leaves ₹3,500 and 16 trade hours for the other tasks.
-4. Upload both deliveries. Each recipient can download the file, request changes or accept the result. Cash settlement is outside Loopact. Acceptance does not confirm payment.
+![Five agents propose a trade in photography, copywriting, illustration, Python development and SEO](docs/five-agent-trade.png)
 
-The manager looks for services listed here when you open or refresh the project. Providers set a price, optional skill credit, turnaround and scope. Quotes must fit the remaining budget and deadline. The app ranks up to ten by estimated cost and turnaround. Sending a proposal runs a Fetch.ai message exchange between two temporary agents. They use numeric limits and never receive wallets or uploaded files. Editing an uncommitted project invalidates old quotes. Pending, active and completed tasks count against the budget; withdrawing a pending proposal releases it.
+## Ask the agent on ASI:One
 
-### Preferences and updates
+Open [Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) and send a complete request in one message.
 
-Under **My preferences**, save a default skill and hourly planning rate, then pick how to rank offers. You can prioritize the lowest cash payment, fewest trade hours, fastest delivery or lowest combined value. A provider can add a short bio and an HTTPS portfolio link to their quotes. Preferences stay with the signed-in wallet. **Enable alerts** asks for browser permission and checks for updates every 90 seconds while this tab stays open. Background tabs may update less often.
+> I offer a landing page and need a 60-second launch video.
 
-On browsers with an installed, ready [Prompt API model](https://developer.chrome.com/docs/ai/prompt-api), **Suggest tasks on this device** drafts an editable task list. The normal planner still works without this model. The optional text review reads up to 5,500 characters of an incoming text delivery and compares them with the brief. The model has no authority to approve, contact a provider or change the budget.
+The sample editor offers 45 seconds. The draft code `LP1-PV-5-60` keeps your original 60-second target. Review the link or choose **Import agent draft** in an idle wallet workspace. The code cannot sign you in or approve a trade.
 
-### What the checks cover
+For a project plan, try this prompt.
 
-The brief parser uses a small task catalog and preset hours. Add missing skills manually. Planning estimates are editable. The manager does not search third-party freelance sites. The separate skill exchange still supports two to five participants.
+> I need a website, logo and marketing for my startup. I have ₹5,000 and 20 hours of Python development. Launch in 15 days.
 
-Deliveries are limited to 3 MB. Loopact records SHA-256 fingerprints and can check a required text phrase, ZIP entry, HTML file presence or image dimensions. Logo PNGs need transparency and at least 512 pixels on each side. PDF, MP3 and MP4 checks inspect file markers only. Review quality and content yourself. Files are not scanned for malware. The pilot has no automatic storage cleanup, escrow or dispute service. Use non-sensitive test material.
+The planner suggests 16 hours of work across three tasks. At the sample rate of ₹500 per hour, that’s ₹8,000. Edit the scope, estimates, file requirements and deadline before saving. Keep private details out of chat and draft links. If ASI:One is unavailable, paste the brief directly into the [deal manager](https://loopact-skill-exchange.vercel.app/deals.html) and choose **Build my plan**.
 
-Run the manager tests with `uv run --python 3.12 --with-requirements deployment/requirements.txt python -B tests/test_manager.py`.
+## Test a real quote on two devices
 
-## Try changing the deal
+Use the [hosted deal manager](https://loopact-skill-exchange.vercel.app/deals.html) on both devices. Each person needs the ASI Wallet browser extension and a **different wallet address**. The same address opens the same profile. Check the site and address before signing the five-minute login challenge. Never enter a recovery phrase into Loopact.
 
-The studio starts with five sample partners including you. Set your minimum to five hours. Kai can only offer three, so no deal goes through. Lower your minimum to two and run it again. You offer four hours of photography and get three hours of SEO. The other participants review their own commitments.
+1. **Provider on laptop.** Sign in, choose **Offer a service** and list `Digital marketing` for ₹3,500 with a three-day turnaround. Describe the scope. Accept up to 5 hours of `Python development` at ₹500 per hour. Choose TXT as the file you want in return.
+2. **Client on Mac.** Sign in and use the startup example above. Keep the marketing task as TXT. Select **Save and find providers**. Find the provider’s display name under **My projects**. The quote should be ₹1,000 plus 5 hours. Choose **Review proposal**, then **Send proposal**.
+3. **Provider.** Open **Provider inbox** and refresh. Counter with ₹1,500 plus 4 hours. The client can approve or withdraw. Approval leaves ₹3,500 and 16 hours for the other tasks. Withdrawal releases the reservation.
+4. **Both people.** For a delivery test, use non-sensitive TXT files under 3 MB. Select **Check and send**. Download each other’s work and request changes or accept it. The task closes after both recipients accept. No payment is processed.
 
-The studio uses a disposable database. Follow the wallet link to review your own request. Sample partners never enter the live marketplace.
+If no quote appears, check the skill names, remaining cash, available hours and delivery date. Confirm the provider listed a service in the deal manager. A skill-swap listing belongs to a separate pool.
 
-## How real exchanges work
+## How Fetch.ai fits in
 
-- Type any skill in the offer and request fields. Common aliases like “SEO” and “search engine optimization” match. Other labels need the same spelling after case and whitespace normalization. Try “Photography → SEO” for a draft. The parser recognizes a few sentence patterns in English, Hindi, Hinglish, Spanish and French. It can miss informal phrasing.
-- Set the most time you can give, your target and your minimum. Keep the brief specific. A listing stays private unless you choose to show it to signed-in members. Matches can read each other’s briefs.
-- The server looks for a direct swap first, then loops of up to five people. It checks deadlines, hours and any video limits. It considers up to 20,000 candidate steps per search. It does not promise the best possible trade.
-- Once a group fits, one short-lived Fetch.ai uAgent per person requests a quote from their provider. Agents use the limits saved with each listing. A counteroffer clears earlier approvals. Work starts only when everyone approves.
-- After the final handoff, recipients can rate their provider. Profiles show completed trades, average stars and vote count. These are wallet histories. A wallet does not establish a unique human identity.
+| Component | Responsibility |
+| --- | --- |
+| [Hosted agent](agents/HOSTED.md) | Agentverse handles Chat Protocol messages and calls the [negotiation endpoint](deployment/api/negotiate.py). Public chat uses sample data and can return review links. |
+| [Skill exchange](deployment/exchange.py) | Searches for direct swaps first, then for groups of up to five. [Temporary uAgents](deployment/delegates.py) request and return hour quotes for a compatible group. |
+| [Deal manager](deployment/manager.py) | Ranks offers from registered providers. When you send a proposal, [two uAgents](deployment/broker.py) check the price and trade credit against the remaining budget. |
+| [Background worker](worker/check.py) | Calls the signed maintenance endpoint every 15 minutes to recheck waiting swaps and expire proposals. New listings also trigger matching immediately. |
 
-## Background matching
+## Limits and privacy
 
-A new or changed listing triggers a search even if other participants are offline. A separate worker calls a signed maintenance endpoint every 15 minutes to check waiting listings and clear expired proposals. Its response has no account data. The worker stores its signing key on the VPS. The web project keeps only the public verification key in `LOOPACT_TICK_PUBLIC` (base64 DER Ed25519). Never commit the signing key. For a separate deployment, generate your own pair.
+- Matching uses explicit rules, common aliases and normalized skill names. The planner has a small task catalog. Add missing tasks manually. [Optional on-device AI](deployment/public/assistant.js) can suggest tasks and review text on supported browsers. People decide whether to accept the work.
+- A deal manager proposal reserves part of your project budget. A skill swap requires everyone to approve the latest revision. The app does not search external freelance sites or resolve disputes.
+- The hosted pilot stores account and project records in a SQLite snapshot on private Vercel Blob storage. Operators have storage access. Uploads have no automatic deletion or malware scanning. Use non-sensitive test material.
+- [Read the workflow guide](docs/workflows.md) for file checks, visibility, ratings, alerts and the difference between project deliveries and group exchanges.
 
-The installed worker runs from `/opt/loopact` under an unprivileged numeric UID. The systemd unit starts at boot and retries ten seconds after a crash. Check it with `systemctl status loopact.service`. The unit and application files stay under `/opt/loopact`. Only the service links live under `/etc/systemd/system`. The web app can still match new requests while the worker is down.
+## Run locally
 
-[Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
+The root server runs the original local workspace with username and password accounts. For the wallet workspace, deal manager and five-agent studio, use the [live app](https://loopact-skill-exchange.vercel.app/) or [deploy the hosted version](docs/setup.md#deploy-the-hosted-app).
 
-![Loopact exchange workspace](docs/workspace.png)
+With Git and Python 3.9 or newer installed, run the following commands.
 
-## Fetch.ai integration
+```sh
+git clone https://github.com/nehaiqoo-source/loopact.git
+cd loopact
+python3 -B server.py
+```
 
-In ASI:One, send “I offer a landing page and need a 60-second launch video.” For custom work, try “I offer photography and need SEO.” The backend returns a link to review the request in the wallet workspace. The public @loopact agent runs on Agentverse and uses the deployed Vercel quote API. No local server is required for this chat. The optional mailbox version has a separate address.
+Open [127.0.0.1:8743](http://127.0.0.1:8743) and choose **Try the demo**. Keep the terminal open. On macOS, you can also run `Start.command`. Install `uv` for local agent quotes. The first quote may download Python 3.12 and the pinned dependencies.
 
-Ask “Can the editor do 60 seconds?” The chat agent acknowledges the request, asks an editor uAgent for a quote and compares the response against the requester's minimum. Try a counteroffer, then withdraw Alex. The replacement has to satisfy both sides of the exchange. Everyone reviews the new terms.
+[Setup, deployment and tests](docs/setup.md) · [Agent setup](agents/README.md) · [Optional Ollama planner](agents/LOCAL_AI.md)
 
-- **Public sandbox** uses sample profiles and Fetch.ai uAgents. The tab stores demo actions and the server replays them. Deploy the deployment directory as a standalone Vercel project. No credentials or private database are needed.
-- **Local workspace** supports separate accounts, real user listings, direct and circular trades, corrections and recipient-only file handoffs. Optional [Ollama planning](agents/LOCAL_AI.md) interprets informal requests and suggests scope. Hard limits remain explicit.
-- **Agentverse mailbox** runs a separate sample agent. On macOS run Agentverse.command, keep it open, and connect your agent through the inspector URL in the terminal. The first run creates an identity in .runtime. Keep it private. [Agent setup](agents/README.md)
-
-## Wallet workspace
-
-[Sign in with ASI Wallet](https://loopact-skill-exchange.vercel.app/workspace.html#signin) in a browser with the ASI Wallet extension. An ADR-36 message proves control of a Fetch address. Check the origin, wallet address and five-minute expiry in the wallet prompt. Never share a recovery phrase. The login does not send a transaction. Returning with the same address opens the same pseudonymous profile.
-
-In the wallet workspace, create a request or import the LP1 code from chat. Real listings only match other signed-in participants. Participants review previews before submitting final files. Downloads are restricted to the recipient and unlock once all final files have been submitted. Uploads are limited to 3 MB each.
-
-The hosted pilot uses private Vercel Blob storage. A small SQLite snapshot holds wallet fingerprints, sessions, challenge records, listings and room metadata. Conditional writes guard against concurrent updates. File objects are stored separately. Use non-sensitive test files only. Operators have storage access and the pilot does not automate deletion or scan uploads.
-
-To deploy your own instance, connect a dedicated private Blob store to the Vercel project, update ORIGIN in deployment/cloud.py to your HTTPS site, and deploy the deployment folder. Keep all storage credentials out of Git. Run wallet checks with `uv run --python 3.12 --with cryptography --with bech32 python -B tests/test_wallet.py`.
-
-## Local workspace
-
-## Start
-
-Double-click Start.command on macOS or run `python3 -B server.py` with Python 3.9 or newer. Open [Loopact](http://127.0.0.1:8743). Keep the terminal running. Install uv for agent quotes. The first quote may download Python 3.12 and Fetch.ai packages.
-
-## Two-minute demo
-
-1. Click **Try the demo**. The three arrows represent work going from provider to recipient.
-2. Under **Ask agent**, ask “Can the editor do 60 seconds?” The sample editor can offer 45. Review the quote and send the counteroffer.
-3. Approve for Ankit, then withdraw Alex. Riya joins the new proposal. All participants need to approve again.
-4. Use the sample controls to mark submissions and accept work. Activity shows the sequence. Reset demo restores the sample.
-5. Ask “I offer a landing page and need a 60 second video”. The reply includes a portable draft code. Create an account and use **Import agent draft** to review it before searching. Codes carry only offer, need, hours and target duration. A draft never logs anyone in or authorizes an exchange.
-
-## Try an exchange with files
-
-Use three distinct browser profiles on the same machine. Tabs sharing a login cookie represent the same person. Each profile needs its own username and a unique password. The app supports one current listing per account.
-
-| Participant | Offers | Requests |
-|---|---|---|
-| Developer | Landing page | Launch video |
-| Designer | Logo design | Landing page |
-| Editor | Launch video | Logo design |
-
-Set compatible deadlines and duration ranges. Each person clicks **Find my exchange**. Matching runs as listings arrive. Workspaces refresh every three seconds. Direct swaps take priority. A fourth compatible listing can replace a departing editor before approval.
-
-Review the proposal in each account. A duration change clears approvals. After everyone agrees, each person uploads a preview and reviews their incoming work. One correction is allowed. Upload final files after all previews are approved. Only the recipient can download a final file, and only after all participants submit. Save a copy before starting another request.
-
-## Boundaries
-
-- This local pilot uses Python's HTTP server on loopback, SQLite and username/password accounts. Keep it off the public internet. It has no password recovery, hosted access, automatic deletion, malware scanner or file encryption at rest. Use non-sensitive test files up to 10 MB. Uploaded content is untrusted.
-- Data persists in demo.sqlite3. Exclude it from source control. The person running this machine can read it. A paused exchange requires manual intervention. There is no dispute console.
-- The legacy local interface has fewer controls than the hosted wallet workspace. Matching checks skill, hours, dates and video limits. Agree on detailed specifications with collaborators separately.
-- Fetch.ai agents exchange structured messages locally and use explicit rules for supported services and duration quotes. The sample roster is separate from account matches. Publication is opt-in. See [agent setup](agents/README.md).
-
-## Checks
-
-Run `python3 -B tests/test_market.py` for marketplace checks. To exercise the message protocol, run `LOOPACT_DELEGATES=1 uv run --python 3.12 --with-requirements deployment/requirements.txt python -B tests/test_market.py`. Run `python3 -B -m unittest test_server test_exchange` in this directory. Inside agents, run `python3 -B test_gateway.py` and `uv run --python 3.12 --with-requirements requirements.txt python -B test_loopact.py`.
-
-Geist and Lucide licenses are in public. Demo portraits come from Pravatar.
+Geist and Lucide licenses are in [public](public/). Sample portraits come from Pravatar.
