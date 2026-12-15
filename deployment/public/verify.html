@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loopact Delivery Agent · MP4 verification</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/verify.css">
+<script defer src="/verify.js"></script>
+</head>
+<body>
+<header><nav>
+  <a href="/" class="brand"><img src="/logo.svg" alt="" width="39" height="39">Loopact</a>
+  <span class="version">Beta</span>
+  <a class="jump" href="/#how">How it works</a>
+  <a class="button compact" href="/workspace.html">Open workspace</a>
+</nav></header>
+<main>
+  <h1>Loopact Delivery Agent</h1>
+  <p class="intro">Check the length of a delivered video against your agreement before you accept the work.</p>
+  <div class="desk">
+    <form id="upload">
+      <fieldset id="controls">
+        <label class="filebox" id="drop">
+          <input type="file" id="file" accept=".mp4,video/mp4" required aria-label="Choose MP4 file">
+          <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21V4m-7 7 7-7 7 7M4 20v5q0 3 3 3h18q3 0 3-3v-5"/></svg>
+          <strong id="fileName">Choose an MP4 or drop it here</strong>
+          <small id="size">Up to 3 MB · Use non-sensitive footage</small>
+        </label>
+        <label class="length">Agreed duration <span><input id="seconds" type="number" min="1" max="60" step="1" value="45" required> sec</span></label>
+        <label class="consent"><input type="checkbox" id="consent" required>
+        <span>I agree to temporary processing by Loopact and saving the metadata report on Archil. Anyone with its ID can view it.</span></label>
+        <button class="button primary" id="check" type="submit">Verify delivery <img src="/icons/arrow-right.svg" width="17" alt=""></button>
+      </fieldset>
+    </form>
+    <section id="report" aria-live="polite" aria-atomic="true">
+      <div class="top"><h2>Delivery report</h2><span id="engine">MP4</span></div>
+      <h3 id="status">Waiting for video</h3>
+      <p id="reason">Choose an MP4 to check its duration and resolution.</p>
+      <div class="track">
+        <div>Agreed <strong id="target">45s</strong></div>
+        <div class="rail"><i id="goal"></i></div>
+        <div>Delivered <strong id="actual">—</strong></div>
+        <div class="rail"><i id="bar"></i></div>
+      </div>
+      <div id="details" hidden>
+        <div id="resolution"></div>
+        <div class="row"><small>Report ID</small><code id="identifier"></code><button id="copy">Copy</button></div>
+        <details><summary>SHA-256 file fingerprint</summary><code id="hash"></code></details>
+      </div>
+      <p id="note">This check covers file metadata. Review the creative work separately.</p>
+    </section>
+  </div>
+  <form id="lookup">
+    <label for="reportId">Open a saved report</label>
+    <input id="reportId" placeholder="Report ID" autocomplete="off" maxlength="180" required>
+    <button id="retrieve" class="button compact">Retrieve report</button>
+  </form>
+  <p id="memory">This browser remembers the last report ID.</p>
+</main>
+</body>
+</html>

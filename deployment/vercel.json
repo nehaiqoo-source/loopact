@@ -1,7 +1,17 @@
 {
-  "framework": null, "outputDirectory": "public",
+  "framework": null,
+  "outputDirectory": "public",
   "functions": {
-    "api/action.py": {"includeFiles": "*.py"},
-    "api/negotiate.py": {"includeFiles": "*.py", "maxDuration": 30}
+    "api/action.py": {
+      "includeFiles": "*.py"
+    },
+    "api/negotiate.py": {
+      "includeFiles": "*.py",
+      "maxDuration": 30
+    },
+    "api/verify.py": {
+      "includeFiles": "video_check.py",
+      "maxDuration": 45
+    }
   }
 }

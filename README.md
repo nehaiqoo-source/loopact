@@ -66,3 +66,18 @@ Review the proposal in each account. A duration change clears approvals. After e
 Run `python3 -B -m unittest test_server test_exchange` in this directory. Inside agents, run `python3 -B test_gateway.py` and `uv run --python 3.12 --with-requirements requirements.txt python -B test_loopact.py`.
 
 Geist and Lucide licenses are in public. Demo portraits come from Pravatar.
+
+## Archil Holiday Hackathon · Delivery Agent
+
+[Check a delivered MP4](https://loopact-skill-exchange.vercel.app/verify.html) against the agreed video length. A 30-second draft for a 45-second agreement triggers a revision. A corrected 45-second export passes the duration check. The agent reads the movie and video track metadata, including dimensions and sample offsets. The tolerance is half a second. It does not decode frames or judge quality.
+
+The server processes the video in a temporary file, then sends a JSON report to a dedicated Archil disk using the Python SDK. The report includes a SHA-256 fingerprint, the target duration, measured duration, resolution and verdict. It excludes the video, original filename and account details. The API reads the saved object back before returning its random report ID. A reviewer with the ID can reopen the report without the original file. Keep IDs private. Reports have no automatic deletion. Use non-sensitive examples.
+
+For a separate deployment, set ARCHIL_API_KEY and ARCHIL_DISK_ID as server-side secrets. Set ARCHIL_REGION to match your disk (default aws-us-east-1). Deploy the deployment directory to Vercel. Without storage access, the checker labels results as unsaved and does not issue IDs.
+
+Run the parser tests from the repo root with `python3 -B -m unittest discover -s tests -p test_video_check.py`. To check the integration with your own non-sensitive sample, run
+
+```sh
+curl -fsS -H 'Content-Type: video/mp4' --data-binary @sample.mp4 'https://loopact-skill-exchange.vercel.app/api/verify?seconds=45'
+curl -fsS "https://loopact-skill-exchange.vercel.app/api/verify?id=$REPORT_ID"
+```
