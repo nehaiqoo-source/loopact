@@ -1,6 +1,6 @@
 # Loopact
 
-A developer needs a launch video. The editor needs a logo. A designer offers that logo in exchange for a landing page. Loopact finds this three-person exchange, negotiates a workable video length and asks everyone to approve the same proposal.
+You can build a landing page, but you need a launch video. The editor wants a logo, and the designer needs a landing page. Loopact connects the three of you, asks the editor how much footage they can deliver and sends everyone the same proposal for approval.
 
 [Chat with Loopact on ASI:One](https://asi1.ai/ai/agent1qg9uw86jsw27ju5a20pvr68h6tsg9uyt8467zfymrjsv6ek3a05mcjx68ca) · [Open the public demo](https://loopact-skill-exchange.vercel.app/) · [Watch the 57-second walkthrough](https://loopact-skill-exchange.vercel.app/demo.mp4)
 
